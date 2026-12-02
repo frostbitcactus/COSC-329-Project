@@ -148,7 +148,7 @@ students in the same order. **[drag the capacity slider from 10% to 20%]** If th
 instead, we catch 54% of at-risk students instead of 35%. But only 64% of calls reach someone at risk, down
 from 82%. **[drag it back to 10%]**
 
-**[scroll the list to row 29 and click #190]** Now a miss. Student 190, at 74% risk. The reasons: activity
+**[scroll the list to row 29 and click #190]** Now a miss. Student 190, at 74% risk. **[point at "Why flagged" on the right]** The reasons: activity
 down 98% in the last two weeks, and no clicks in 23 days. **[point at the timeline]** You can see it here:
 busy most of the term, then nothing at the end. **[turn on Reveal outcomes]** And what actually happened?
 **[point at the amber badge]** A Distinction. They'd scored 82 and 90 on the first two assignments, and they

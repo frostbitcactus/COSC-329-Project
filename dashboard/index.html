@@ -8,137 +8,141 @@
 <style>
   :root {
     --bg: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink2: #555555; --ink3: #767676;
-    --line: #e2e2e0; --grid: #ececea; --axis: #c2c2c2;
+    --line: #e4e4e2; --grid: #efefed; --axis: #c2c2c2;
     --accent: #d93a3f;          /* the one "at risk" accent */
     --accent-soft: #fbe9e9;
     --series: #257de0;          /* the selected student's line */
     --cohort: #9c9c9c;          /* cohort average */
     --miss: #8a5a00; --miss-soft: #fff4d6;
     --focus: #257de0;
-    --radius: 10px;
+    --radius: 12px;
   }
   * { box-sizing: border-box; }
-  html { font-size: 16px; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1840px; margin: 0 auto; padding: 20px 28px 28px; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 22px 32px 32px; }
   h1 { font-size: 24px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
-  h2 { font-size: 19px; margin: 0; }
+  h2 { font-size: 18px; margin: 0; }
   .muted { color: var(--ink2); }
   .small { font-size: 14px; }
   .num { font-variant-numeric: tabular-nums; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 
   /* header */
-  header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-           margin-bottom: 14px; }
-  header > div:first-child { flex: 1 1 600px; }
-  header .sub { color: var(--ink2); margin-top: 4px; }
-  .pres { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  select { font: inherit; font-weight: 600; padding: 8px 12px; border: 1px solid var(--axis); border-radius: 8px;
+  header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pres { display: flex; align-items: center; gap: 12px; }
+  select { font: inherit; font-weight: 600; padding: 7px 12px; border: 1px solid var(--axis); border-radius: 8px;
            background: var(--surface); color: var(--ink); }
-  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
-  .chip b { font-weight: 650; }
 
-  /* panels */
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 16px; margin-bottom: 16px; }
-  .controls .panel { padding: 12px 18px; }
-  .ctl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-  .ctl-head .val { font-size: 22px; font-weight: 700; }
-  .sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .slider label { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink2); }
-  .slider label b { color: var(--ink); font-size: 16px; }
-  input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin: 0; }
-  .disabled { opacity: .45; }
-  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; margin-top: 8px; }
-  .seg button { font: inherit; font-size: 15px; border: 0; background: var(--surface); color: var(--ink2);
-                padding: 7px 12px; cursor: pointer; }
+  /* controls: one bar */
+  .controls { display: flex; align-items: center; gap: 28px; padding: 12px 20px; margin-bottom: 14px; flex-wrap: wrap; position: relative; }
+  .cap { display: flex; align-items: center; gap: 14px; flex: 1 1 380px; }
+  .cap label { font-weight: 600; white-space: nowrap; }
+  .cap input { flex: 1; }
+  .cap .val { font-weight: 700; white-space: nowrap; min-width: 128px; text-align: right; }
+  input[type=range] { accent-color: var(--ink); height: 26px; margin: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 15px; border: 0; background: var(--surface); color: var(--ink2); padding: 6px 12px; cursor: pointer; }
   .seg button + button { border-left: 1px solid var(--axis); }
   .seg button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
-  .thresh { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-  .thresh .formula { font-size: 22px; font-weight: 700; }
+  .is-off { opacity: .4; }
+  details.costs { position: relative; }
+  details.costs summary { cursor: pointer; list-style: none; color: var(--ink2); white-space: nowrap; }
+  details.costs summary::-webkit-details-marker { display: none; }
+  details.costs summary::after { content: " ▾"; color: var(--ink3); }
+  details.costs[open] summary::after { content: " ▴"; }
+  details.costs summary b { color: var(--ink); }
+  .pop { position: absolute; right: 0; top: calc(100% + 10px); width: 360px; padding: 14px 16px; z-index: 5;
+         box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  .pop .slider { margin-bottom: 8px; }
+  .pop label { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink2); }
+  .pop label b { color: var(--ink); }
+  .pop input { width: 100%; }
+  .pop p { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
 
-  /* KPI tiles */
-  .kpis { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-  .kpi { padding: 10px 16px; }
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 14px; }
+  .kpi { padding: 12px 20px; }
+  .kpi + .kpi { border-left: 1px solid var(--line); }
   .kpi .label { font-size: 15px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi .big { font-size: 32px; font-weight: 700; line-height: 1.15; margin-top: 2px; }
-  .kpi .note { font-size: 14px; color: var(--ink2); }
-  .kpi.accent { border-top: 4px solid var(--accent); }
-  .kpi-foot { margin: -8px 0 14px; font-size: 14px; color: var(--ink3); }
+  .kpi .big { font-size: 30px; font-weight: 700; line-height: 1.2; }
+  .kpi .big.hot { color: var(--accent); }
+  .kpi .note { font-size: 14px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* list + detail */
-  .main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(400px, 1fr); gap: 16px; align-items: start;
-          margin-bottom: 20px; }
-  .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px;
-               border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(400px, 1fr); gap: 14px; align-items: start; margin-bottom: 28px; }
+  .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px;
+               border-bottom: 1px solid var(--line); }
   .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; user-select: none; }
   .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .switch .track { width: 46px; height: 26px; border-radius: 13px; background: #cfcfcd; position: relative;
-                   transition: background .15s; }
-  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
-                          border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch .track { width: 46px; height: 26px; border-radius: 13px; background: #cfcfcd; position: relative; transition: background .15s; }
+  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+                          background: #fff; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
   .switch input:checked + .track { background: var(--ink); }
   .switch input:checked + .track::after { left: 23px; }
   .switch input:focus-visible + .track { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .scroll { max-height: 560px; overflow: auto; }
+  .scroll { max-height: 520px; overflow: auto; }
   table { width: 100%; border-collapse: collapse; }
   thead th { position: sticky; top: 0; background: var(--surface); text-align: left; font-size: 14px; font-weight: 600;
-             color: var(--ink2); padding: 10px 12px; border-bottom: 1px solid var(--axis); z-index: 1; }
-  tbody td { padding: 9px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+             color: var(--ink3); padding: 9px 14px; border-bottom: 1px solid var(--line); z-index: 1; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
   tbody tr { cursor: pointer; }
-  tbody tr:hover td { background: #f7f7f5; }
+  tbody tr:hover td { background: #f8f8f6; }
   tbody tr.sel td { background: #eef4fc; }
   tbody tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--series); }
   tbody tr:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
   tr.miss td { background: var(--miss-soft); }
   tr.miss.sel td { background: #fbeec6; }
-  td.rank { color: var(--ink3); width: 36px; }
-  td.stu { font-weight: 650; white-space: nowrap; width: 70px; }
-  td.risk { width: 84px; }
-  .riskbar { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 5px; overflow: hidden; }
-  .riskbar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-  td.type { white-space: nowrap; width: 118px; }
-  td.why { color: var(--ink); }
-  td.why .r + .r::before { content: " · "; color: var(--ink3); }
-  td.out { white-space: nowrap; width: 128px; }
+  td.rank { color: var(--ink3); width: 40px; }
+  td.stu { font-weight: 650; width: 76px; }
+  td.risk { width: 120px; }
+  .riskbar { display: inline-block; width: 44px; height: 6px; border-radius: 3px; background: var(--grid); margin-left: 8px;
+             vertical-align: middle; overflow: hidden; }
+  .riskbar span { display: block; height: 100%; background: var(--accent); }
+  td.type { width: 130px; color: var(--ink2); }
+  td.why { max-width: 0; }
+  td.why { display: table-cell; }
+  td.why .t { display: inline-block; max-width: calc(100% - 34px); overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  td.why .more { color: var(--ink3); margin-left: 6px; font-size: 14px; }
+  td.out { width: 150px; }
   .hidden-out { color: var(--ink3); letter-spacing: .1em; }
-  .badge { display: inline-block; font-size: 14px; font-weight: 650; padding: 2px 9px; border-radius: 999px; }
+  .badge { display: inline-block; font-size: 14px; font-weight: 650; padding: 1px 9px; border-radius: 999px; }
   .badge.risk { background: var(--accent-soft); color: #9e1c21; }
   .badge.miss { background: var(--miss-soft); color: var(--miss); border: 1px dashed var(--miss); }
-  .list-foot { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink2); }
+  .list-foot { padding: 11px 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink2); }
 
-  .detail { padding: 16px 18px; position: sticky; top: 12px; }
-  .detail .who { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .detail { padding: 16px 20px; position: sticky; top: 12px; }
+  .detail .who { display: flex; justify-content: space-between; align-items: baseline; }
   .detail .who .big { font-size: 30px; font-weight: 700; }
-  .detail ul { margin: 4px 0 0; padding-left: 20px; }
+  .detail .meta { color: var(--ink2); margin-bottom: 10px; }
+  .detail ul { margin: 6px 0 14px; padding-left: 20px; }
   .detail li { margin: 2px 0; }
-  .legend { display: flex; gap: 18px; font-size: 14px; color: var(--ink2); margin: 6px 0 2px; flex-wrap: wrap; }
+  .legend { display: flex; gap: 18px; font-size: 14px; color: var(--ink2); margin: 4px 0 0; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
   svg text { font-family: inherit; }
   .chart { width: 100%; height: auto; display: block; touch-action: none; }
 
-  /* types */
-  .types-head { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 10px; gap: 12px;
-                flex-wrap: wrap; }
-  .types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-  .type-card { padding: 14px 16px; }
-  .type-card h3 { margin: 0 0 2px; font-size: 18px; }
+  /* student types */
+  .types-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .type-card { padding: 12px 16px; }
+  .type-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .type-card h3 { margin: 0; font-size: 17px; }
   .type-card h3::first-letter { text-transform: uppercase; }
-  .type-card .desc { font-size: 15px; color: var(--ink2); min-height: 44px; }
-  .type-card .rate { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
-  .type-card .rate b { font-size: 22px; }
-  .type-card .bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-top: 4px; }
-  .type-card .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .type-card .rate { font-weight: 700; color: var(--accent); }
+  .type-card .rate.low { color: var(--ink); }
+  .type-card svg { margin: 6px 0 4px; }
 
-  footer { border-top: 1px solid var(--axis); padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-           gap: 24px; font-size: 15px; color: var(--ink2); }
-  footer table { font-size: 15px; }
-  footer th, footer td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--grid); }
-  footer th { color: var(--ink2); font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; color: var(--ink2); }
+  footer b { color: var(--ink); }
+  footer details { margin-top: 8px; }
+  footer summary { cursor: pointer; color: var(--ink2); }
+  footer table { font-size: 15px; margin-top: 8px; max-width: 880px; }
+  footer th, footer td { padding: 4px 16px 4px 0; text-align: left; border-bottom: 1px solid var(--grid); }
+  footer th { font-weight: 600; }
   footer td { color: var(--ink); }
   footer tr.best td { font-weight: 700; }
   footer tr.base td { color: var(--ink3); }
@@ -149,71 +153,63 @@
   .tip .sw { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 6px; }
 
   @media (max-width: 1200px) {
-    .controls, .main, footer { grid-template-columns: minmax(0, 1fr); }
+    .main { grid-template-columns: minmax(0, 1fr); }
     .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi:nth-child(4) { border-left: 0; }
+    .types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .detail { position: static; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 16px; }
-    .sliders, .kpis, .types { grid-template-columns: minmax(0, 1fr); }
-    td.why, th.why { display: none; }
+    .kpis, .types { grid-template-columns: minmax(0, 1fr); }
+    .kpi + .kpi { border-left: 0; border-top: 1px solid var(--line); }
+    td.why, th.why, td.type, th.type { display: none; }
+    .pop { width: calc(100vw - 64px); }
   }
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
   <header>
-    <div>
-      <h1>The Advisor's Monday — who should we call at midterm?</h1>
-      <div class="sub">Students ranked by predicted risk of failing or withdrawing, using only data available on the cutoff day.</div>
-    </div>
+    <h1>The Advisor's Monday — who should we call at midterm?</h1>
     <div class="pres">
-      <label class="muted" for="pres">Course offering</label>
+      <label class="muted" for="pres">Course</label>
       <select id="pres"></select>
-      <span class="chip" id="cutoff"></span>
+      <span class="muted" id="cutoff"></span>
     </div>
   </header>
 
-  <section class="controls">
-    <div class="panel" id="cap-panel">
-      <div class="ctl-head">
-        <label for="cap"><b>How many can the advisor call?</b></label>
-        <span class="val num" id="cap-val"></span>
-      </div>
-      <input type="range" id="cap" min="1" max="30" step="1" value="10" aria-describedby="cap-note">
-      <div class="muted small" id="cap-note"></div>
-      <div class="seg" role="group" aria-label="Who gets a call">
-        <button type="button" id="mode-cap" aria-pressed="true">Rank by capacity</button>
-        <button type="button" id="mode-eu" aria-pressed="false">Contact everyone above the EU threshold</button>
-      </div>
+  <section class="panel controls">
+    <div class="cap" id="cap-box">
+      <label for="cap">Advisor can call</label>
+      <input type="range" id="cap" min="1" max="30" step="1" value="10">
+      <span class="val num" id="cap-val"></span>
     </div>
-    <div class="panel">
-      <div class="ctl-head">
-        <b>Is a call worth it? (expected utility)</b>
-        <span class="muted small">call if risk × e × V &gt; C</span>
-      </div>
-      <div class="sliders">
+    <div class="seg" role="group" aria-label="Who gets a call">
+      <button type="button" id="mode-cap" aria-pressed="true">Top % by risk</button>
+      <button type="button" id="mode-eu" aria-pressed="false">Everyone worth a call</button>
+    </div>
+    <details class="costs" id="costs">
+      <summary>Worth a call if risk ≥ <b class="num" id="th"></b></summary>
+      <div class="panel pop">
         <div class="slider"><label for="C">Cost of one call (C) <b class="num" id="C-val"></b></label>
           <input type="range" id="C" min="0.5" max="5" step="0.5"></div>
-        <div class="slider"><label for="V">Value of a save (V) <b class="num" id="V-val"></b></label>
+        <div class="slider"><label for="V">Value of saving a student (V) <b class="num" id="V-val"></b></label>
           <input type="range" id="V" min="2" max="30" step="1"></div>
-        <div class="slider"><label for="e">Call works (e) <b class="num" id="e-val"></b></label>
+        <div class="slider"><label for="e">Chance the call helps (e) <b class="num" id="e-val"></b></label>
           <input type="range" id="e" min="0.05" max="1" step="0.05"></div>
+        <p>Expected utility: call when risk × e × V &gt; C, i.e. risk ≥ C / (e·V). <span id="th-note"></span></p>
       </div>
-      <div class="thresh"><span class="muted">Threshold C / (e·V) =</span><span class="formula num" id="th"></span>
-        <span class="muted" id="th-note"></span></div>
-    </div>
+    </details>
   </section>
 
-  <section class="kpis" aria-live="polite">
-    <div class="panel kpi"><div class="label">Students contacted</div><div class="big num" id="k-n"></div><div class="note" id="k-n-note"></div></div>
-    <div class="panel kpi accent"><div class="label">At-risk students caught</div><div class="big num" id="k-rec"></div><div class="note" id="k-rec-note"></div></div>
-    <div class="panel kpi accent"><div class="label">Calls reaching an at-risk student</div><div class="big num" id="k-prec"></div><div class="note" id="k-prec-note"></div></div>
-    <div class="panel kpi"><div class="label">At-risk students missed</div><div class="big num" id="k-miss"></div><div class="note">failed or withdrew, not on the list</div></div>
-    <div class="panel kpi"><div class="label">Expected net utility</div><div class="big num" id="k-eu"></div><div class="note" id="k-eu-note"></div></div>
+  <section class="panel kpis" aria-live="polite">
+    <div class="kpi"><div class="label">Students called</div><div class="big num" id="k-n"></div><div class="note" id="k-n-note"></div></div>
+    <div class="kpi" title="Recall: share of all students who failed or withdrew that are on the list"><div class="label">At-risk students caught</div><div class="big num hot" id="k-rec"></div><div class="note" id="k-rec-note"></div></div>
+    <div class="kpi" title="Precision: share of calls that went to a student who failed or withdrew"><div class="label">Calls reaching at-risk students</div><div class="big num hot" id="k-prec"></div><div class="note" id="k-prec-note"></div></div>
+    <div class="kpi" title="Students who failed or withdrew but are not on the list"><div class="label">At-risk students missed</div><div class="big num" id="k-miss"></div><div class="note">not on the list</div></div>
+    <div class="kpi" title="The model's own estimate: sum of (risk × e × V − C) over the students called, in units of one call's cost"><div class="label">Expected net benefit</div><div class="big num" id="k-eu"></div><div class="note" id="k-eu-note"></div></div>
   </section>
-  <div class="kpi-foot">Caught, precision and missed are checked against the students' real final results. Net utility is the model's own estimate: Σ (risk × e × V − C) over the students called.</div>
 
   <section class="main">
     <div class="panel">
@@ -223,7 +219,7 @@
       </div>
       <div class="scroll" id="scroll">
         <table>
-          <thead><tr><th>#</th><th>Student</th><th>Risk</th><th>Student type</th><th class="why">Why flagged</th><th>Outcome</th></tr></thead>
+          <thead><tr><th>#</th><th>Student</th><th>Risk</th><th class="type">Type</th><th class="why">Main reason</th><th>Outcome</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -233,15 +229,12 @@
   </section>
 
   <div class="types-head">
-    <h2>Student types (k-means on weekly-click shape)</h2>
-    <span class="muted small" id="types-note"></span>
+    <h2>Student types</h2>
+    <span class="muted small">k-means on click patterns, all 24,528 students at midterm · curves: mean clicks from day −14 to the cutoff</span>
   </div>
   <section class="types" id="types"></section>
 
-  <footer>
-    <div id="foot-left"></div>
-    <div id="foot-right"></div>
-  </footer>
+  <footer id="footer"></footer>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
 
@@ -254,15 +247,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
   const riskTxt = (r) => (r >= 0.995 ? ">99%" : Math.round(100 * r) + "%");
+  const signed = (v, d = 1) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d);
   const MODEL_NAMES = {logreg: "Logistic regression", nb: "Naive Bayes", rf: "Random forest", xgb: "XGBoost",
                        svm: "SVM (Nyström)", dummy: "Dummy baseline"};
-  const TYPE_DESC = {
-    "steady": "Keeps clicking week after week up to the midterm.",
-    "faders": "Started normally, then activity tailed off.",
-    "early quitters": "A burst in the first weeks, then almost nothing.",
-    "pre-course only": "Active before the course began, barely after.",
-    "never started": "No clicks at all before the midterm.",
-  };
 
   // ------------------------------------------------------------ state (URL hash can preset it)
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -282,7 +269,7 @@
   sel.innerHTML = D.presentations.map((p, i) =>
     `<option value="${esc(presNames[i])}">${esc(presNames[i])} · ${p.n_students.toLocaleString()} students</option>`).join("");
   sel.value = state.pres;
-  sel.addEventListener("change", () => { state.pres = sel.value; state.student = null; render(true); });
+  sel.addEventListener("change", () => { state.pres = sel.value; state.student = null; render(true); renderFooter(); });
 
   const cap = $("cap");
   cap.value = state.cap;
@@ -297,6 +284,8 @@
   const rev = $("reveal");
   rev.checked = state.reveal;
   rev.addEventListener("change", () => { state.reveal = rev.checked; render(false); });
+  // close the cost pop-over when clicking elsewhere
+  document.addEventListener("click", (ev) => { const d = $("costs"); if (d.open && !d.contains(ev.target)) d.open = false; });
 
   // ------------------------------------------------------------ selection
   function contacted(p) {
@@ -315,33 +304,31 @@
     const caught = list.reduce((a, s) => a + s.y, 0);
     const eu = list.reduce((a, s) => a + (s.r * state.e * state.V - state.C), 0);
     const nAbove = p.students.filter((s) => s.r >= th).length;
+    const eu_mode = state.mode === "eu";
 
-    $("cutoff").innerHTML = `Cutoff <b>day ${p.cutoff_day}</b> (midterm)`;
-    $("cap-val").textContent = state.mode === "eu" ? `${pct(list.length / p.n_students)} (EU rule)` : `${state.cap}%`;
-    $("cap-note").textContent = state.mode === "eu"
-      ? `Slider paused: the EU rule calls everyone with risk ≥ ${th.toFixed(2)}.`
-      : `Top ${state.cap}% of ${p.n_students.toLocaleString()} enrolled students = ${list.length} calls.`;
-    $("cap-panel").querySelector("input").disabled = state.mode === "eu";
-    $("cap").parentElement.querySelector(".ctl-head").classList.toggle("disabled", state.mode === "eu");
-    $("mode-cap").setAttribute("aria-pressed", state.mode === "cap");
-    $("mode-eu").setAttribute("aria-pressed", state.mode === "eu");
+    $("cutoff").innerHTML = `cutoff <b style="color:var(--ink)">day ${p.cutoff_day}</b>`;
+    $("cap-val").textContent = eu_mode ? `${list.length} students` : `${state.cap}% · ${list.length} students`;
+    $("cap-box").classList.toggle("is-off", eu_mode);
+    cap.disabled = eu_mode;
+    $("mode-cap").setAttribute("aria-pressed", !eu_mode);
+    $("mode-eu").setAttribute("aria-pressed", eu_mode);
     $("C-val").textContent = state.C.toFixed(1);
     $("V-val").textContent = state.V.toFixed(0);
     $("e-val").textContent = state.e.toFixed(2);
     $("th").textContent = th.toFixed(2);
-    $("th-note").textContent = `→ ${nAbove.toLocaleString()} students (${pct(nAbove / p.n_students)}) are worth a call`;
+    $("th-note").textContent = `Right now ${nAbove.toLocaleString()} students (${pct(nAbove / p.n_students)}) pass that bar.`;
 
     $("k-n").textContent = list.length.toLocaleString();
-    $("k-n-note").textContent = `${pct(list.length / p.n_students, 1)} of ${p.n_students.toLocaleString()} students`;
+    $("k-n-note").textContent = `of ${p.n_students.toLocaleString()} enrolled`;
     $("k-rec").textContent = nPos ? pct(caught / nPos) : "–";
-    $("k-rec-note").textContent = `recall · ${caught} of ${nPos} at-risk students`;
+    $("k-rec-note").textContent = `${caught} of ${nPos} at-risk students`;
     $("k-prec").textContent = list.length ? pct(caught / list.length) : "–";
-    $("k-prec-note").textContent = `precision · ${caught} of ${list.length} · base rate ${pct(p.at_risk_rate, 1)}`;
+    $("k-prec-note").textContent = `${caught} of ${list.length} · class rate ${pct(p.at_risk_rate)}`;
     $("k-miss").textContent = (nPos - caught).toLocaleString();
-    $("k-eu").textContent = (eu >= 0 ? "+" : "−") + Math.abs(eu).toFixed(1);
-    $("k-eu-note").textContent = `in units of one call's cost (C) · ${list.length ? (eu / list.length >= 0 ? "+" : "−") + Math.abs(eu / list.length).toFixed(2) : "0"} per call`;
+    $("k-eu").textContent = signed(eu);
+    $("k-eu-note").textContent = `model's estimate, in call-cost units`;
 
-    $("list-title").textContent = `Call list — ${list.length} student${list.length === 1 ? "" : "s"}, highest risk first`;
+    $("list-title").textContent = `Call list · ${list.length} students`;
     const sid = state.student != null && p.students.some((s) => s.s === state.student) ? state.student
               : (list[0] || p.students[0]).s;
     state.student = sid;
@@ -350,25 +337,25 @@
       const out = !state.reveal ? `<span class="hidden-out" aria-label="hidden">• • •</span>`
         : s.y ? `<span class="badge risk">${esc(s.o)}</span>`
               : `<span class="badge miss">${esc(s.o)} · miss</span>`;
-      const why = s.why.length ? s.why.map((w) => `<span class="r">${esc(w)}</span>`).join("")
+      // table shows the first clause of the top reason; the side panel has all three in full
+      const why = s.why.length ? `<span class="t">${esc(s.why[0].split(", ")[0])}</span>` +
+                                   (s.why.length > 1 ? `<span class="more">+${s.why.length - 1}</span>` : "")
                                : `<span class="muted">overall profile</span>`;
-      return `<tr data-s="${s.s}" tabindex="0" class="${miss ? "miss " : ""}${s.s === sid ? "sel" : ""}">
+      return `<tr data-s="${s.s}" tabindex="0" class="${miss ? "miss " : ""}${s.s === sid ? "sel" : ""}" title="${esc(s.why.join(" · "))}">
         <td class="rank num">${i + 1}</td><td class="stu num">#${s.s}</td>
-        <td class="risk num">${riskTxt(s.r)}<div class="riskbar"><span style="width:${(100 * s.r).toFixed(1)}%"></span></div></td>
+        <td class="risk num">${riskTxt(s.r)}<span class="riskbar"><span style="width:${(100 * s.r).toFixed(1)}%"></span></span></td>
         <td class="type">${esc(s.a)}</td><td class="why">${why}</td><td class="out">${out}</td></tr>`;
     }).join("");
     if (scrollTop) $("scroll").scrollTop = 0;
 
-    const off = p.students.slice(list.length).filter((s) => s.y === 1);
+    const off = p.students.slice(list.length).filter((s) => s.y === 1).length;
     const misses = list.filter((s) => s.y === 0).length;
     $("list-foot").innerHTML = state.reveal
-      ? `<b>${misses}</b> of the ${list.length} calls went to students who passed (highlighted). ` +
-        `<b>${off.length}</b> at-risk students are not on the list` +
-        (off.length ? ` — the highest-ranked is #${off[0].s} at ${riskTxt(off[0].r)} (${esc(off[0].o)}).` : ".")
-      : `Outcomes are hidden — on Monday the advisor doesn't know them yet. Turn on "Reveal outcomes" to check the list.`;
+      ? `<b>${misses}</b> calls went to students who passed (amber) · <b>${off}</b> at-risk students are not on the list`
+      : `Outcomes hidden: on Monday the advisor doesn't know them yet.`;
 
     renderDetail(p, sid, list);
-    renderTypes(p);
+    renderTypes();
   }
 
   $("rows").addEventListener("click", (ev) => {
@@ -391,21 +378,18 @@
   function renderDetail(p, sid, list) {
     const s = p.students.find((x) => x.s === sid);
     const rank = p.students.indexOf(s) + 1;
-    const onList = rank <= list.length;
-    const out = !state.reveal ? `<span class="hidden-out">hidden</span>`
+    const out = !state.reveal ? `<span class="hidden-out">outcome hidden</span>`
       : s.y ? `<span class="badge risk">${esc(s.o)}</span>` : `<span class="badge miss">${esc(s.o)}</span>`;
     $("detail").innerHTML = `
-      <div class="who"><div><div class="muted small">Student</div><div class="big num">#${s.s}</div></div>
-        <div style="text-align:right"><div class="muted small">Predicted risk</div><div class="big num">${riskTxt(s.r)}</div></div></div>
-      <div class="muted">Rank ${rank} of ${p.n_students.toLocaleString()} ${onList ? "· on the call list" : "· not on the list"} ·
-        type <b style="color:var(--ink)">${esc(s.a)}</b> · outcome ${out}</div>
-      <h2 style="font-size:17px;margin-top:10px">Weekly clicks up to the cutoff</h2>
+      <div class="who"><div class="big num">#${s.s}</div><div class="big num">${riskTxt(s.r)}</div></div>
+      <div class="meta">Rank ${rank}${rank <= list.length ? "" : " (not on the list)"} · ${esc(s.a)} · ${out}</div>
+      <h2>Why flagged</h2>
+      <ul>${s.why.length ? s.why.map((w) => `<li>${esc(w)}</li>`).join("") : "<li>no single standout reason (overall profile)</li>"}</ul>
+      <h2>Weekly clicks up to the cutoff</h2>
       <div class="legend"><span><i style="border-color:var(--series)"></i>Student #${s.s}</span>
-        <span><i style="border-color:var(--cohort);border-top-style:dashed"></i>Cohort average (${esc(p.module + " " + p.presentation)})</span></div>
-      <svg class="chart" id="tl" viewBox="0 0 560 240" role="img"
-        aria-label="Weekly clicks of student ${s.s} compared with the cohort average, up to the cutoff on day ${p.cutoff_day}"></svg>
-      <h2 style="font-size:17px;margin-top:6px">Why flagged</h2>
-      <ul>${s.why.length ? s.why.map((w) => `<li>${esc(w)}</li>`).join("") : "<li>no single standout reason (overall profile)</li>"}</ul>`;
+        <span><i style="border-color:var(--cohort);border-top-style:dashed"></i>Class average</span></div>
+      <svg class="chart" id="tl" viewBox="0 0 560 230" role="img"
+        aria-label="Weekly clicks of student ${s.s} compared with the class average, up to the cutoff on day ${p.cutoff_day}"></svg>`;
     drawTimeline($("tl"), p, s);
   }
 
@@ -417,26 +401,22 @@
   }
 
   function drawTimeline(svg, p, s) {
-    const W = 560, H = 240, L = 48, R = 16, T = 22, B = 40;
+    const W = 560, H = 230, L = 44, R = 12, T = 24, B = 34;
     const d0 = -14, d1 = p.cutoff_day + 1;
     const x = (day) => L + (day - d0) / (d1 - d0) * (W - L - R);
     const ymax = niceMax(Math.max(...s.w, ...p.cohort_mean) * 1.05);
     const y = (v) => T + (1 - v / ymax) * (H - T - B);
     const mid = (w) => 7 * w + 3;                      // week w covers days 7w .. 7w+6
-    const NS = "http://www.w3.org/2000/svg";
     let g = "";
-    const nt = Number.isInteger(ymax / 4) ? 4 : 5;     // round tick steps (e.g. 0/10/20/30/40/50)
+    const nt = Number.isInteger(ymax / 4) ? 4 : 5;     // round tick steps
     for (let i = 0; i <= nt; i++) {
       const v = ymax * i / nt, yy = y(v);
-      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${i ? "#ececea" : "#c2c2c2"}" stroke-width="1"/>`;
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${i ? "#efefed" : "#c2c2c2"}" stroke-width="1"/>`;
       g += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="13" fill="#555">${Math.round(v)}</text>`;
     }
     for (let w = 0; 7 * w <= p.cutoff_day; w += 4) {
       g += `<text x="${x(7 * w)}" y="${H - B + 20}" text-anchor="middle" font-size="13" fill="#555">wk ${w}</text>`;
-      g += `<line x1="${x(7 * w)}" x2="${x(7 * w)}" y1="${H - B}" y2="${H - B + 5}" stroke="#c2c2c2"/>`;
     }
-    g += `<line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H - B}" stroke="#c2c2c2" stroke-dasharray="2 3"/>`;
-    g += `<text x="${x(0) + 5}" y="${T + 10}" font-size="12" fill="#767676">course starts</text>`;
     const cx = x(p.cutoff_day);
     g += `<line x1="${cx}" x2="${cx}" y1="${T - 8}" y2="${H - B}" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>`;
     g += `<text x="${cx - 6}" y="${T - 10}" text-anchor="end" font-size="13" font-weight="600" fill="#191919">cutoff · day ${p.cutoff_day}</text>`;
@@ -461,10 +441,9 @@
       const wk = p.weeks[i], last = i === p.weeks.length - 1;
       tip.innerHTML = `<b>Week ${wk}</b> (days ${7 * wk}–${Math.min(7 * wk + 6, p.cutoff_day)}${last ? ", up to cutoff" : ""})<br>` +
         `<span class="sw" style="background:#257de0"></span>Student #${s.s}: <b>${s.w[i].toLocaleString()}</b> clicks<br>` +
-        `<span class="sw" style="background:#9c9c9c"></span>Cohort average: <b>${p.cohort_mean[i].toFixed(0)}</b>`;
+        `<span class="sw" style="background:#9c9c9c"></span>Class average: <b>${p.cohort_mean[i].toFixed(0)}</b>`;
       tip.style.opacity = 1;
-      const tw = tip.offsetWidth;
-      tip.style.left = Math.min(window.innerWidth - tw - 8, ev.clientX + 14) + "px";
+      tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 14) + "px";
       tip.style.top = (ev.clientY + 14) + "px";
     };
     hit.addEventListener("pointermove", move);
@@ -472,52 +451,45 @@
     hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
   }
 
-  // ------------------------------------------------------------ student types
-  function renderTypes(p) {
-    const counts = {};
-    for (const s of p.students) counts[s.a] = (counts[s.a] || 0) + 1;
+  // ------------------------------------------------------------ student types (compact cards)
+  let typesDone = false;
+  function renderTypes() {
+    if (typesDone) return;                                // population-level: same for every course
+    typesDone = true;
     const ymax = Math.max(...D.clusters.flatMap((c) => c.mean_clicks_curve));
-    $("types-note").textContent = `Fitted on all ${D.clusters.reduce((a, c) => a + c.n, 0).toLocaleString()} students at the midterm. ` +
-      `Curves: mean clicks in 12 equal time slices from day −14 to the cutoff, same scale on every card. ` +
-      `Counts for ${p.module} ${p.presentation} use the call-list model's clustering (fitted on the other offerings).`;
     $("types").innerHTML = D.clusters.map((c) => {
-      const W = 240, H = 64, n = c.mean_clicks_curve.length;
-      const px = (i) => 4 + i / (n - 1) * (W - 8), py = (v) => 4 + (1 - v / ymax) * (H - 8);
+      const W = 240, H = 52, n = c.mean_clicks_curve.length;
+      const px = (i) => 3 + i / (n - 1) * (W - 6), py = (v) => 3 + (1 - v / ymax) * (H - 6);
       const d = c.mean_clicks_curve.map((v, i) => `${i ? "L" : "M"}${px(i).toFixed(1)},${py(v).toFixed(1)}`).join("");
-      const here = counts[c.name] || 0;
-      return `<div class="panel type-card"><h3>${esc(c.name)}</h3>
-        <div class="desc">${esc(TYPE_DESC[c.name] || "")}</div>
-        <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Mean weekly-click curve for ${esc(c.name)}">
-          <line x1="4" x2="${W - 4}" y1="${H - 4}" y2="${H - 4}" stroke="#c2c2c2"/>
+      return `<div class="panel type-card" title="${pct(c.at_risk_rate, 1)} of these students failed or withdrew">
+        <div class="top"><h3>${esc(c.name)}</h3><span class="rate num ${c.at_risk_rate < 0.5 ? "low" : ""}">${pct(c.at_risk_rate)} at risk</span></div>
+        <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Mean click curve for ${esc(c.name)}">
+          <line x1="3" x2="${W - 3}" y1="${H - 3}" y2="${H - 3}" stroke="#c2c2c2"/>
           <path d="${d}" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/></svg>
-        <div class="muted small">${c.n.toLocaleString()} students (${pct(c.share, 1)})${here ? ` · ${here} in ${esc(p.module + " " + p.presentation)}` : ""}</div>
-        <div class="rate"><span class="muted">failed or withdrew</span><b class="num">${pct(c.at_risk_rate)}</b></div>
-        <div class="bar"><span style="width:${(100 * c.at_risk_rate).toFixed(1)}%"></span></div></div>`;
+        <div class="muted small num">${c.n.toLocaleString()} students · ${pct(c.share, 1)}</div></div>`;
     }).join("");
   }
 
-  // ------------------------------------------------------------ footer
+  // ------------------------------------------------------------ footer: one line + expandable table
   function renderFooter() {
     const p = P();
-    const rows = D.model_summary.slice().sort((a, b) => (a.model === "dummy") - (b.model === "dummy") || b.roc_auc_mean - a.roc_auc_mean);
+    const best = D.model_summary.find((m) => m.model === D.model);
     const f = (m, k) => `${m[k + "_mean"].toFixed(3)} ± ${m[k + "_sd_trials"].toFixed(4)}`;
-    $("foot-left").innerHTML = `
-      <div><b style="color:var(--ink)">Model:</b> ${esc(MODEL_NAMES[D.model] || D.model)}, with isotonic calibration so that
-      “74%” means roughly 74 in 100. For each offering it is trained on all ${p.n_presentations - 1} <i>other</i> course offerings
-      (${p.n_train.toLocaleString()} registrations) — exactly what <code>python -m src.predict</code> does.</div>
-      <div style="margin-top:8px"><b style="color:var(--ink)">Data:</b> Open University Learning Analytics Dataset (Kuzilek et al., 2017),
-      CC-BY 4.0. Student numbers are anonymised row numbers, not real IDs.</div>`;
-    $("foot-right").innerHTML = `<div style="margin-bottom:4px"><b style="color:var(--ink)">Main experiment</b> — 25 trials × 10-fold
-      grouped cross-validation, mean ± SD across trial means</div>
-      <table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody>
-      ${rows.map((m) => `<tr class="${m.model === D.model ? "best" : m.model === "dummy" ? "base" : ""}"><td>${esc(MODEL_NAMES[m.model] || m.model)}</td>
-        <td class="num">${f(m, "precision")}</td><td class="num">${f(m, "recall")}</td><td class="num">${f(m, "f1")}</td><td class="num">${f(m, "roc_auc")}</td></tr>`).join("")}
-      </tbody></table>`;
+    const rows = D.model_summary.slice().sort((a, b) => (a.model === "dummy") - (b.model === "dummy") || b.roc_auc_mean - a.roc_auc_mean);
+    $("footer").innerHTML = `
+      <div><b>Model:</b> ${esc(MODEL_NAMES[D.model] || D.model)} (calibrated), trained on the ${p.n_presentations - 1} other course offerings ·
+        <b>Main experiment</b> (25 × 10-fold CV): ROC-AUC ${f(best, "roc_auc")}, F1 ${f(best, "f1")} ·
+        <b>Data:</b> OULAD (Kuzilek et al., 2017), CC-BY 4.0 · student numbers are anonymised</div>
+      <details><summary>All five models (mean ± SD across 25 trials)</summary>
+        <table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody>
+        ${rows.map((m) => `<tr class="${m.model === D.model ? "best" : m.model === "dummy" ? "base" : ""}"><td>${esc(MODEL_NAMES[m.model] || m.model)}</td>
+          <td class="num">${f(m, "precision")}</td><td class="num">${f(m, "recall")}</td><td class="num">${f(m, "f1")}</td><td class="num">${f(m, "roc_auc")}</td></tr>`).join("")}
+        </tbody></table></details>`;
   }
 
-  sel.addEventListener("change", renderFooter);
   render(true);
   renderFooter();
+  if (hash.has("costs")) $("costs").open = true;
   if (hash.has("student")) {
     const tr = $("rows").querySelector(`tr[data-s="${state.student}"]`);
     if (tr) $("scroll").scrollTop = tr.offsetTop - 120;

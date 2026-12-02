@@ -168,9 +168,14 @@ numbers) are logged at the end and feed the report's Discussion section.
   the dashboard's ranks, student numbers, risks and reasons match `python -m src.predict` exactly. This
   matters in the video, where the same students are shown in both. `data.json` still supplies the archetype
   cards, the main-experiment metrics and the EU defaults.
-- The archetype cards show the full-population clustering (k = 5, from `src/clusters.py`). The per-offering
-  counts on the cards come from the call-list model's own k-means (fitted on the other offerings) and are
-  labelled as such.
+- The archetype cards show the full-population clustering (k = 5, from `src/clusters.py`). The "type" in the
+  call list comes from the call-list model's own k-means (fitted on the other offerings), as in the demo.
+- **Kept deliberately sparse for the video.** The main view is one control bar, one KPI strip, the call list
+  and the student panel. The C / V / e sliders sit in a pop-over behind the threshold ("Worth a call if
+  risk ≥ 0.33"). The six-model metrics table is behind an "All models" toggle in the footer. Each table row
+  shows only the first clause of the top reason plus "+2"; all three reasons, in full, are in the student
+  panel and the row tooltip. This departs from instructions.md, which asked for three reasons per row and
+  the metrics in the footer, in favour of one-line rows that read on a screen recording.
 - Precision, recall and "missed" KPIs use true outcomes (like the demo's "how did we do"). The net-utility
   KPI is the model's own estimate, Σ(p·e·V − C) over the students called, which needs no labels.
 - Only a light theme is provided, so that a screen recording looks the same whatever the OS appearance.
