@@ -67,3 +67,30 @@ numbers) are logged at the end and feed the report's Discussion section.
   binned into **12 equal-width bins from day −14 to the cutoff** (≈ 11 days per bin at midterm). This keeps the
   vector length fixed across presentations and cutoffs, so one k-means can be fitted on all students; the
   tradeoff is that a bin is not exactly a calendar week.
+
+## Pipeline and models (`src/models.py`)
+- `prep` = ColumnTransformer: log1p → StandardScaler on count columns; StandardScaler on other numeric columns
+  (ordinals, scores, ratios, z-scores, slope); passthrough on 0/1 flags and one-hots; the 12 trajectory bins are
+  passed through **last** so `TrajectoryCluster` can slice them off, cluster them and emit a one-hot id.
+- Order is prep → cluster → SMOTE → clf, exactly as §7; SMOTE therefore also oversamples the cluster one-hot
+  (fractional values for synthetic points — accepted; trees and linear models handle it).
+- SMOTE `k_neighbors` = min(5, minority count − 1) so tiny fixture folds still run; it is 5 on OULAD.
+- In-pipeline k-means uses `n_init=4` (speed: 1,250 fits); the descriptive archetype analysis uses `n_init=10`.
+- SVM: Nystroem(rbf, 500) → LinearSVC(dual="auto", max_iter=5000). Scores for AUC come from
+  `decision_function`; `predict` uses threshold 0.
+- **Parallelism:** CV folds run in parallel processes (`n_jobs: 8` in the config) and each model is single-
+  threaded (`n_jobs=1` for rf/xgb instead of −1). Same estimators, no oversubscription; results don't depend
+  on the number of workers because every fit is seeded from (trial, fold).
+- Seeds: per-fit seed = 329 + 1000·trial + fold (SMOTE, k-means, rf, xgb, Nystroem, LinearSVC). CV split
+  shuffling uses `random_state = trial` as specified.
+
+## Evaluation (`src/experiment.py`)
+- Reported mean = mean over all 250 folds. **Headline SD = SD across the 25 trial-level means** (`*_sd_trials`);
+  `*_sd_folds` = SD across all 250 folds is also saved. Trial-level SD measures the stability of the CV estimate;
+  fold-level SD measures variability between test sets of ~2,450 rows.
+- A stratified `DummyClassifier` is evaluated on the same splits as the acceptance baseline.
+
+## Observations
+- (quick mode, 4k rows) Naive Bayes has the highest precision (0.91) but the lowest recall (0.48): its
+  independence assumption over many correlated click counts makes its probabilities extreme, so at 0.5 it
+  flags only the most obvious cases.
