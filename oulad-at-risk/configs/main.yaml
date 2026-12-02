@@ -1,0 +1,61 @@
+# Main experiment configuration. All paths are relative to the repo root.
+paths:
+  raw_dir: data/raw
+  cache_dir: data/cache
+  results_dir: results          # --quick writes to results/quick instead
+
+seed: 329                       # base seed; per-fit seed = seed + 1000*trial + fold
+n_jobs: 8                       # outer (fold-level) parallel workers; models use 1 thread each
+
+cutoff: midterm                 # midterm | early | day0 | frac:<x>
+population_cutoffs: [day0, early, "frac:0.25", midterm, "frac:0.75"]
+
+cv:
+  trials: 25
+  folds: 10
+
+quick:                          # python -m src.run --quick
+  trials: 2
+  folds: 3
+  n_rows: 4000                  # registrations subsampled (grouped by student)
+  ablation_trials: 1
+  holdout_repeats: 2
+
+ablations:
+  trials: 5
+  folds: 10
+  waiting_cutoffs: [day0, early, "frac:0.25", midterm, "frac:0.75"]
+  tuning_iter: 20
+  tuning_inner_folds: 3
+  exact_svm_rows: 5000
+  exact_svm_trials: 3
+
+splits:
+  holdout_test_sizes: [0.3, 0.2, 0.1]
+  holdout_repeats: 25
+  temporal_train: [2013B, 2013J]
+  temporal_test: [2014B, 2014J]
+  temporal_seeds: 5
+
+features:
+  traj_bins: 12                 # equal-width time bins from day -14 to the cutoff (group E)
+  traj_start_day: -14
+  cluster_k: 4                  # k used inside the pipeline (chosen by src/clusters.py analysis)
+
+models: [logreg, nb, rf, xgb, svm]
+model_params:
+  logreg: {max_iter: 2000, C: 1.0}
+  nb: {}
+  rf: {n_estimators: 300, min_samples_leaf: 2}
+  xgb: {n_estimators: 300, max_depth: 5, learning_rate: 0.1, subsample: 0.8,
+        colsample_bytree: 0.8, tree_method: hist, eval_metric: logloss}
+  svm: {n_components: 500, C: 1.0}
+
+decision:                       # expected utility: contact if p*e*V > C
+  C: 1.0
+  V: 10.0
+  e: 0.3
+  capacities: [0.05, 0.10, 0.20]
+
+dashboard:
+  presentations: [[BBB, 2014J], [FFF, 2014J]]

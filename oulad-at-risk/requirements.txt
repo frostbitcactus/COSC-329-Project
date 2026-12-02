@@ -1,0 +1,13 @@
+# Python 3.11+ (developed on 3.12.2, macOS arm64; xgboost on macOS needs `brew install libomp`)
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+pytest==9.2.0
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==7.4.0
