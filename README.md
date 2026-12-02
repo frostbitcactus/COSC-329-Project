@@ -176,8 +176,7 @@ offline, with no server and no install.
 
 It shows the advisor's call list for AAA 2014J at the midterm cutoff (add offerings under
 `dashboard.call_lists` in `configs/main.yaml`). You can do the following:
-- set how many students the advisor can call with the slider (click "Worth a call if risk ≥ 0.33" to change
-  the expected-utility costs C, V and e behind the net-benefit tile);
+- set how many students the advisor can call with the slider;
 - watch the precision, recall, missed and net-utility tiles update;
 - click a student to see all three reasons and their weekly clicks against the class average;
 - turn on **Reveal outcomes** to see who actually failed or withdrew (misses are highlighted in amber,
@@ -185,7 +184,7 @@ It shows the advisor's call list for AAA 2014J at the midterm cutoff (add offeri
 
 The ranks, student numbers, risks and reasons are the same as `python -m src.predict`. Rebuild with
 `make dashboard`. URL hash options for screenshots: `#cap=20`, `#reveal`,
-`#student=190`, `#costs`.
+`#student=190`.
 
 ---
 

@@ -42,19 +42,6 @@
   .cap input { flex: 1; }
   .cap .val { font-weight: 700; white-space: nowrap; min-width: 128px; text-align: right; }
   input[type=range] { accent-color: var(--ink); height: 26px; margin: 0; }
-  details.costs { position: relative; }
-  details.costs summary { cursor: pointer; list-style: none; color: var(--ink2); white-space: nowrap; }
-  details.costs summary::-webkit-details-marker { display: none; }
-  details.costs summary::after { content: " ▾"; color: var(--ink3); }
-  details.costs[open] summary::after { content: " ▴"; }
-  details.costs summary b { color: var(--ink); }
-  .pop { position: absolute; right: 0; top: calc(100% + 10px); width: 360px; padding: 14px 16px; z-index: 5;
-         box-shadow: 0 6px 24px rgba(0,0,0,.12); }
-  .pop .slider { margin-bottom: 8px; }
-  .pop label { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink2); }
-  .pop label b { color: var(--ink); }
-  .pop input { width: 100%; }
-  .pop p { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
 
   /* KPI strip */
   .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 14px; }
@@ -157,7 +144,6 @@
     .kpis, .types { grid-template-columns: minmax(0, 1fr); }
     .kpi + .kpi { border-left: 0; border-top: 1px solid var(--line); }
     td.why, th.why, td.type, th.type { display: none; }
-    .pop { width: calc(100vw - 64px); }
   }
 </style>
 </head>
@@ -174,18 +160,6 @@
       <input type="range" id="cap" min="1" max="30" step="1" value="10">
       <span class="val num" id="cap-val"></span>
     </div>
-    <details class="costs" id="costs">
-      <summary>Worth a call if risk ≥ <b class="num" id="th"></b></summary>
-      <div class="panel pop">
-        <div class="slider"><label for="C">Cost of one call (C) <b class="num" id="C-val"></b></label>
-          <input type="range" id="C" min="0.5" max="5" step="0.5"></div>
-        <div class="slider"><label for="V">Value of saving a student (V) <b class="num" id="V-val"></b></label>
-          <input type="range" id="V" min="2" max="30" step="1"></div>
-        <div class="slider"><label for="e">Chance the call helps (e) <b class="num" id="e-val"></b></label>
-          <input type="range" id="e" min="0.05" max="1" step="0.05"></div>
-        <p>Expected utility: call when risk × e × V &gt; C, i.e. risk ≥ C / (e·V). <span id="th-note"></span></p>
-      </div>
-    </details>
   </section>
 
   <section class="panel kpis" aria-live="polite">
@@ -253,41 +227,27 @@
   const cap = $("cap");
   cap.value = state.cap;
   cap.addEventListener("input", () => { state.cap = +cap.value; render(false); });
-  for (const k of ["C", "V", "e"]) {
-    const el = $(k);
-    el.value = state[k];
-    el.addEventListener("input", () => { state[k] = +el.value; render(false); });
-  }
   const rev = $("reveal");
   rev.checked = state.reveal;
   rev.addEventListener("change", () => { state.reveal = rev.checked; render(false); });
-  // close the cost pop-over when clicking elsewhere
-  document.addEventListener("click", (ev) => { const d = $("costs"); if (d.open && !d.contains(ev.target)) d.open = false; });
 
   // ------------------------------------------------------------ selection
   function contacted(p) {
-    const th = state.C / (state.e * state.V);
     const n = Math.ceil(state.cap / 100 * p.n_students - 1e-9);
     // students are stored in the demo's order (stable sort on risk), so the list is a prefix
-    return {list: p.students.slice(0, n), th};
+    return {list: p.students.slice(0, n)};
   }
 
   // ------------------------------------------------------------ render
   function render(scrollTop) {
     const p = P();
-    const {list, th} = contacted(p);
+    const {list} = contacted(p);
     const nPos = p.students.reduce((a, s) => a + s.y, 0);
     const caught = list.reduce((a, s) => a + s.y, 0);
     const eu = list.reduce((a, s) => a + (s.r * state.e * state.V - state.C), 0);
-    const nAbove = p.students.filter((s) => s.r >= th).length;
     $("course").innerHTML = `Course <b style="color:var(--ink)">${esc(p.module + " " + p.presentation)}</b> · ` +
       `${p.n_students.toLocaleString()} students · cutoff <b style="color:var(--ink)">day ${p.cutoff_day}</b>`;
     $("cap-val").textContent = `${state.cap}% · ${list.length} students`;
-    $("C-val").textContent = state.C.toFixed(1);
-    $("V-val").textContent = state.V.toFixed(0);
-    $("e-val").textContent = state.e.toFixed(2);
-    $("th").textContent = th.toFixed(2);
-    $("th-note").textContent = `Right now ${nAbove.toLocaleString()} students (${pct(nAbove / p.n_students)}) pass that bar.`;
 
     $("k-n").textContent = list.length.toLocaleString();
     $("k-n-note").textContent = `of ${p.n_students.toLocaleString()} enrolled`;
@@ -297,7 +257,7 @@
     $("k-prec-note").textContent = `${caught} of ${list.length} · class rate ${pct(p.at_risk_rate)}`;
     $("k-miss").textContent = (nPos - caught).toLocaleString();
     $("k-eu").textContent = signed(eu);
-    $("k-eu-note").textContent = `model's estimate, in call-cost units`;
+    $("k-eu-note").textContent = `in units of one call's cost`;
 
     $("list-title").textContent = `Call list · ${list.length} students`;
     const sid = state.student != null && p.students.some((s) => s.s === state.student) ? state.student
@@ -460,7 +420,6 @@
 
   render(true);
   renderFooter();
-  if (hash.has("costs")) $("costs").open = true;
   if (hash.has("student")) {
     const tr = $("rows").querySelector(`tr[data-s="${state.student}"]`);
     if (tr) $("scroll").scrollTop = tr.offsetTop - 120;
