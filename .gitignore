@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project-specific ---
+# data is never committed — download OULAD from https://archive.ics.uci.edu/dataset/349
+data/
+.DS_Store
+# large raw result files (small ones are force-added)
+results/raw/*.parquet
+results/quick/
+results/logs/

@@ -8,8 +8,7 @@ labelled; they have not been rounded away.
 
 ## 1. Status
 
-- **Repo:** <https://github.com/frostbitcactus/COSC-329-Project>. The project is in the `oulad-at-risk/`
-  subfolder, branch `main`.
+- **Repo:** <https://github.com/frostbitcactus/COSC-329-Project>. The project is at the repo root, branch `main`.
 - **Features (CLAUDE.md §6–§12b): all done.** None are partial or skipped.
   - §6 features A–E
   - §7 five models plus the exact-SVM check
@@ -371,7 +370,6 @@ AAA 2014J is the best for video: the list fits on screen, it gives a 3.5× lift 
 real misses to discuss.
 
 ```
-cd oulad-at-risk
 .venv/bin/python -m src.predict --module AAA --presentation 2014J --cutoff midterm --capacity 0.10
 ```
 
