@@ -1,0 +1,271 @@
+code_module,code_presentation,id_student,gender,region,highest_education,imd_band,age_band,num_of_prev_attempts,studied_credits,disability,final_result
+AAA,2013B,1100,M,North Region,Lower Than A Level,?,35-55,1,120,N,Withdrawn
+AAA,2013B,1101,F,North Region,A Level or Equivalent,50-60%,55<=,1,60,N,Fail
+AAA,2013B,1102,M,Wales,HE Qualification,50-60%,55<=,1,60,N,Withdrawn
+AAA,2013B,1103,M,South Region,A Level or Equivalent,90-100%,0-35,0,60,N,Pass
+AAA,2013B,1104,M,Wales,A Level or Equivalent,20-30%,35-55,0,60,N,Pass
+AAA,2013B,1105,F,North Region,HE Qualification,90-100%,0-35,1,60,N,Fail
+AAA,2013B,1106,M,South Region,Lower Than A Level,10-20,35-55,0,60,N,Pass
+AAA,2013B,1107,F,North Region,HE Qualification,10-20,0-35,0,120,N,Fail
+AAA,2013B,1108,M,Scotland,A Level or Equivalent,90-100%,35-55,1,120,N,Withdrawn
+AAA,2013B,1109,M,London Region,A Level or Equivalent,20-30%,35-55,1,120,N,Fail
+AAA,2013B,1110,F,South Region,HE Qualification,20-30%,55<=,0,60,Y,Withdrawn
+AAA,2013B,1111,F,London Region,Lower Than A Level,90-100%,55<=,1,60,Y,Withdrawn
+AAA,2013B,1112,F,North Region,HE Qualification,20-30%,55<=,1,60,N,Withdrawn
+AAA,2013B,1113,F,Wales,A Level or Equivalent,50-60%,35-55,1,60,N,Withdrawn
+AAA,2013B,1114,M,London Region,A Level or Equivalent,10-20,0-35,1,120,N,Pass
+AAA,2013B,1115,M,Scotland,Lower Than A Level,50-60%,55<=,0,60,Y,Withdrawn
+AAA,2013B,1116,F,Wales,A Level or Equivalent,90-100%,0-35,1,60,N,Withdrawn
+AAA,2013B,1117,F,Wales,HE Qualification,90-100%,0-35,0,60,N,Pass
+AAA,2013B,1118,M,South Region,Lower Than A Level,10-20,0-35,0,120,N,Pass
+AAA,2013B,1119,F,Scotland,A Level or Equivalent,10-20,0-35,1,60,N,Withdrawn
+AAA,2013B,1120,M,Wales,HE Qualification,?,35-55,1,60,N,Fail
+AAA,2013B,1121,F,Wales,HE Qualification,50-60%,35-55,0,60,N,Withdrawn
+AAA,2013B,1122,M,South Region,HE Qualification,50-60%,0-35,1,60,N,Withdrawn
+AAA,2013B,1123,F,London Region,A Level or Equivalent,50-60%,55<=,0,120,N,Fail
+AAA,2013B,1124,M,Scotland,A Level or Equivalent,10-20,55<=,1,60,Y,Fail
+AAA,2013B,1125,M,Wales,A Level or Equivalent,10-20,35-55,1,60,N,Pass
+AAA,2013B,1126,M,North Region,A Level or Equivalent,10-20,0-35,1,120,N,Pass
+AAA,2013B,1127,F,North Region,A Level or Equivalent,50-60%,35-55,1,60,Y,Pass
+AAA,2013B,1128,F,Wales,HE Qualification,90-100%,55<=,1,120,N,Pass
+AAA,2013B,1129,F,Wales,HE Qualification,10-20,0-35,1,120,N,Withdrawn
+AAA,2013B,1130,F,South Region,HE Qualification,20-30%,55<=,0,120,Y,Fail
+AAA,2013B,1131,M,Scotland,A Level or Equivalent,10-20,55<=,0,60,N,Pass
+AAA,2013B,1132,M,Wales,A Level or Equivalent,90-100%,55<=,1,60,N,Fail
+AAA,2013B,1133,F,South Region,Lower Than A Level,10-20,0-35,1,60,N,Pass
+AAA,2013B,1134,F,North Region,A Level or Equivalent,0-10%,55<=,1,60,N,Pass
+AAA,2013B,1135,M,Scotland,A Level or Equivalent,0-10%,55<=,1,60,N,Pass
+AAA,2013B,1136,F,North Region,Lower Than A Level,50-60%,55<=,1,120,Y,Pass
+AAA,2013B,1137,F,Scotland,A Level or Equivalent,?,55<=,1,60,N,Distinction
+AAA,2013B,1138,F,Scotland,HE Qualification,0-10%,35-55,1,120,Y,Pass
+AAA,2013B,1139,F,North Region,A Level or Equivalent,?,0-35,0,60,N,Distinction
+AAA,2013B,1140,F,South Region,A Level or Equivalent,0-10%,35-55,1,120,N,Pass
+AAA,2013B,1141,M,South Region,A Level or Equivalent,90-100%,55<=,1,120,N,Fail
+AAA,2013B,1142,M,London Region,A Level or Equivalent,90-100%,55<=,1,60,N,Withdrawn
+AAA,2013B,1143,F,London Region,HE Qualification,0-10%,35-55,1,120,Y,Fail
+AAA,2013B,1144,F,London Region,Lower Than A Level,50-60%,0-35,0,120,N,Fail
+AAA,2013J,9000,M,South Region,HE Qualification,10-20,0-35,0,120,Y,Pass
+AAA,2013J,9001,F,London Region,A Level or Equivalent,10-20,0-35,1,60,N,Fail
+AAA,2013J,9002,F,Wales,HE Qualification,?,0-35,0,60,N,Pass
+AAA,2013J,9003,M,North Region,A Level or Equivalent,50-60%,0-35,0,120,N,Fail
+AAA,2013J,9004,M,Scotland,HE Qualification,20-30%,0-35,0,120,N,Withdrawn
+AAA,2013J,9005,F,Scotland,Lower Than A Level,20-30%,0-35,0,60,N,Fail
+AAA,2013J,9006,F,South Region,Lower Than A Level,?,55<=,1,60,N,Pass
+AAA,2013J,9007,M,Wales,Lower Than A Level,?,0-35,0,120,N,Fail
+AAA,2013J,1208,F,London Region,HE Qualification,20-30%,35-55,0,120,N,Pass
+AAA,2013J,1209,F,North Region,Lower Than A Level,90-100%,0-35,1,120,N,Pass
+AAA,2013J,1210,F,London Region,Lower Than A Level,50-60%,35-55,1,120,N,Withdrawn
+AAA,2013J,1211,M,Scotland,HE Qualification,0-10%,0-35,1,120,N,Fail
+AAA,2013J,1212,M,Scotland,HE Qualification,0-10%,35-55,0,60,N,Withdrawn
+AAA,2013J,1213,M,London Region,A Level or Equivalent,0-10%,35-55,0,60,N,Pass
+AAA,2013J,1214,F,Wales,Lower Than A Level,90-100%,0-35,0,60,N,Pass
+AAA,2013J,1215,F,Scotland,Lower Than A Level,90-100%,35-55,0,60,N,Pass
+AAA,2013J,1216,M,Scotland,A Level or Equivalent,20-30%,0-35,0,120,N,Pass
+AAA,2013J,1217,M,South Region,A Level or Equivalent,50-60%,35-55,0,60,N,Pass
+AAA,2013J,1218,F,London Region,Lower Than A Level,0-10%,0-35,0,60,N,Pass
+AAA,2013J,1219,F,North Region,HE Qualification,10-20,0-35,1,120,N,Pass
+AAA,2013J,1220,M,North Region,A Level or Equivalent,10-20,55<=,0,60,N,Distinction
+AAA,2013J,1221,F,North Region,A Level or Equivalent,0-10%,35-55,0,60,N,Pass
+AAA,2013J,1222,M,North Region,A Level or Equivalent,20-30%,35-55,1,120,N,Distinction
+AAA,2013J,1223,M,Scotland,A Level or Equivalent,50-60%,0-35,1,60,N,Distinction
+AAA,2013J,1224,M,Wales,Lower Than A Level,20-30%,55<=,0,60,N,Distinction
+AAA,2013J,1225,M,London Region,Lower Than A Level,90-100%,55<=,1,120,N,Withdrawn
+AAA,2013J,1226,F,North Region,Lower Than A Level,90-100%,0-35,1,120,N,Pass
+AAA,2013J,1227,M,South Region,A Level or Equivalent,?,0-35,1,120,N,Pass
+AAA,2013J,1228,M,South Region,HE Qualification,0-10%,35-55,0,60,N,Fail
+AAA,2013J,1229,F,Wales,A Level or Equivalent,50-60%,0-35,0,60,N,Fail
+AAA,2013J,1230,M,Scotland,HE Qualification,10-20,0-35,1,120,N,Distinction
+AAA,2013J,1231,F,Wales,HE Qualification,90-100%,35-55,1,120,N,Pass
+AAA,2013J,1232,M,South Region,Lower Than A Level,20-30%,0-35,1,120,N,Withdrawn
+AAA,2013J,1233,F,North Region,A Level or Equivalent,20-30%,35-55,0,60,N,Pass
+AAA,2013J,1234,F,North Region,Lower Than A Level,10-20,35-55,1,120,N,Withdrawn
+AAA,2013J,1235,F,Scotland,HE Qualification,90-100%,0-35,1,120,N,Withdrawn
+AAA,2013J,1236,M,Wales,A Level or Equivalent,?,35-55,0,60,Y,Pass
+AAA,2013J,1237,M,Wales,HE Qualification,?,55<=,0,60,N,Withdrawn
+AAA,2013J,1238,M,London Region,HE Qualification,20-30%,35-55,0,120,N,Fail
+AAA,2013J,1239,M,North Region,HE Qualification,0-10%,55<=,0,60,N,Fail
+AAA,2013J,1240,M,North Region,Lower Than A Level,10-20,0-35,1,60,N,Pass
+AAA,2013J,1241,F,London Region,Lower Than A Level,0-10%,0-35,1,60,N,Distinction
+AAA,2013J,1242,M,South Region,A Level or Equivalent,10-20,0-35,1,60,N,Pass
+AAA,2013J,1243,M,London Region,Lower Than A Level,10-20,55<=,0,60,N,Fail
+AAA,2013J,1244,F,North Region,Lower Than A Level,?,55<=,0,120,N,Fail
+AAA,2014B,1300,M,South Region,A Level or Equivalent,90-100%,35-55,1,60,N,Pass
+AAA,2014B,1301,F,South Region,HE Qualification,?,55<=,1,60,Y,Withdrawn
+AAA,2014B,1302,M,London Region,HE Qualification,50-60%,0-35,0,60,N,Distinction
+AAA,2014B,1303,M,London Region,HE Qualification,?,0-35,0,60,N,Distinction
+AAA,2014B,1304,F,North Region,HE Qualification,50-60%,55<=,0,60,N,Pass
+AAA,2014B,1305,M,South Region,HE Qualification,10-20,55<=,1,60,N,Pass
+AAA,2014B,1306,M,South Region,A Level or Equivalent,0-10%,0-35,0,120,N,Pass
+AAA,2014B,1307,F,London Region,A Level or Equivalent,10-20,35-55,1,60,N,Pass
+AAA,2014B,1308,F,London Region,A Level or Equivalent,90-100%,55<=,1,60,N,Pass
+AAA,2014B,1309,F,Scotland,Lower Than A Level,50-60%,55<=,1,60,N,Withdrawn
+AAA,2014B,1310,M,North Region,Lower Than A Level,20-30%,55<=,1,120,N,Pass
+AAA,2014B,1311,M,South Region,A Level or Equivalent,0-10%,0-35,0,60,N,Withdrawn
+AAA,2014B,1312,F,London Region,HE Qualification,0-10%,55<=,1,60,N,Pass
+AAA,2014B,1313,F,London Region,Lower Than A Level,?,35-55,0,60,N,Pass
+AAA,2014B,1314,F,Scotland,Lower Than A Level,10-20,35-55,0,60,N,Withdrawn
+AAA,2014B,1315,F,North Region,Lower Than A Level,20-30%,0-35,1,60,Y,Withdrawn
+AAA,2014B,1316,F,Wales,A Level or Equivalent,?,0-35,0,120,N,Pass
+AAA,2014B,1317,M,South Region,Lower Than A Level,10-20,0-35,0,120,N,Pass
+AAA,2014B,1318,F,Scotland,Lower Than A Level,50-60%,0-35,1,60,N,Fail
+AAA,2014B,1319,M,London Region,Lower Than A Level,50-60%,35-55,0,60,N,Pass
+AAA,2014B,1320,M,Wales,A Level or Equivalent,90-100%,55<=,0,120,N,Pass
+AAA,2014B,1321,M,South Region,A Level or Equivalent,20-30%,55<=,0,120,Y,Fail
+AAA,2014B,1322,M,London Region,A Level or Equivalent,90-100%,0-35,0,60,N,Withdrawn
+AAA,2014B,1323,F,Scotland,Lower Than A Level,10-20,0-35,0,120,N,Pass
+AAA,2014B,1324,F,Wales,HE Qualification,10-20,0-35,1,120,N,Pass
+AAA,2014B,1325,F,North Region,HE Qualification,10-20,55<=,0,120,N,Pass
+AAA,2014B,1326,M,North Region,Lower Than A Level,0-10%,55<=,0,60,N,Pass
+AAA,2014B,1327,F,Scotland,A Level or Equivalent,?,35-55,1,60,N,Withdrawn
+AAA,2014B,1328,M,North Region,HE Qualification,20-30%,55<=,0,120,Y,Pass
+AAA,2014B,1329,M,Wales,HE Qualification,90-100%,0-35,1,60,N,Distinction
+AAA,2014B,1330,M,London Region,A Level or Equivalent,90-100%,0-35,1,120,N,Fail
+AAA,2014B,1331,M,Wales,HE Qualification,20-30%,0-35,1,120,N,Fail
+AAA,2014B,1332,F,London Region,Lower Than A Level,50-60%,0-35,0,60,N,Pass
+AAA,2014B,1333,F,Scotland,A Level or Equivalent,0-10%,0-35,1,120,Y,Pass
+AAA,2014B,1334,F,South Region,Lower Than A Level,90-100%,35-55,1,120,N,Fail
+AAA,2014B,1335,F,South Region,Lower Than A Level,20-30%,0-35,0,60,N,Withdrawn
+AAA,2014B,1336,F,Wales,Lower Than A Level,90-100%,0-35,1,120,N,Distinction
+AAA,2014B,1337,M,North Region,HE Qualification,20-30%,55<=,0,60,Y,Pass
+AAA,2014B,1338,M,Wales,Lower Than A Level,10-20,0-35,0,60,N,Pass
+AAA,2014B,1339,M,Wales,Lower Than A Level,90-100%,55<=,1,120,N,Pass
+AAA,2014B,1340,F,London Region,A Level or Equivalent,0-10%,0-35,1,60,N,Pass
+AAA,2014B,1341,F,North Region,A Level or Equivalent,90-100%,55<=,1,120,N,Fail
+AAA,2014B,1342,M,North Region,HE Qualification,0-10%,55<=,0,60,N,Fail
+AAA,2014B,1343,F,South Region,Lower Than A Level,90-100%,35-55,0,60,N,Pass
+AAA,2014B,1344,F,Wales,A Level or Equivalent,90-100%,35-55,1,120,N,Withdrawn
+AAA,2014J,1400,M,London Region,A Level or Equivalent,90-100%,35-55,0,60,N,Pass
+AAA,2014J,1401,F,Scotland,HE Qualification,0-10%,0-35,1,60,Y,Fail
+AAA,2014J,1402,F,Scotland,Lower Than A Level,50-60%,35-55,1,120,N,Withdrawn
+AAA,2014J,1403,F,North Region,HE Qualification,10-20,35-55,0,60,N,Pass
+AAA,2014J,1404,F,South Region,HE Qualification,20-30%,55<=,0,120,N,Fail
+AAA,2014J,1405,F,London Region,A Level or Equivalent,0-10%,35-55,1,120,Y,Pass
+AAA,2014J,1406,F,Scotland,HE Qualification,50-60%,0-35,0,60,N,Distinction
+AAA,2014J,1407,F,Scotland,Lower Than A Level,10-20,0-35,0,120,N,Fail
+AAA,2014J,1408,M,Scotland,Lower Than A Level,10-20,55<=,1,60,N,Withdrawn
+AAA,2014J,1409,F,London Region,HE Qualification,90-100%,55<=,1,120,N,Pass
+AAA,2014J,1410,M,Scotland,A Level or Equivalent,?,35-55,1,120,N,Pass
+AAA,2014J,1411,M,South Region,HE Qualification,90-100%,35-55,1,120,N,Fail
+AAA,2014J,1412,M,Wales,A Level or Equivalent,90-100%,0-35,0,60,N,Pass
+AAA,2014J,1413,M,London Region,HE Qualification,50-60%,0-35,0,120,N,Fail
+AAA,2014J,1414,F,London Region,HE Qualification,10-20,35-55,0,120,N,Pass
+AAA,2014J,1415,M,Wales,A Level or Equivalent,10-20,55<=,1,120,N,Distinction
+AAA,2014J,1416,M,North Region,Lower Than A Level,50-60%,55<=,0,120,Y,Pass
+AAA,2014J,1417,F,Wales,HE Qualification,50-60%,55<=,1,60,N,Withdrawn
+AAA,2014J,1418,F,Scotland,Lower Than A Level,?,0-35,0,120,N,Pass
+AAA,2014J,1419,M,Scotland,A Level or Equivalent,0-10%,55<=,1,120,N,Fail
+AAA,2014J,1420,M,London Region,Lower Than A Level,0-10%,0-35,1,120,N,Pass
+AAA,2014J,1421,M,South Region,Lower Than A Level,?,55<=,0,60,N,Pass
+AAA,2014J,1422,F,Scotland,A Level or Equivalent,?,0-35,1,60,N,Pass
+AAA,2014J,1423,F,London Region,HE Qualification,?,55<=,1,120,N,Withdrawn
+AAA,2014J,1424,M,North Region,Lower Than A Level,20-30%,55<=,1,120,N,Pass
+AAA,2014J,1425,M,London Region,A Level or Equivalent,0-10%,55<=,1,60,N,Pass
+AAA,2014J,1426,F,North Region,Lower Than A Level,50-60%,55<=,1,120,N,Pass
+AAA,2014J,1427,F,Scotland,HE Qualification,0-10%,0-35,0,60,N,Pass
+AAA,2014J,1428,F,Wales,HE Qualification,0-10%,55<=,0,60,N,Fail
+AAA,2014J,1429,M,South Region,A Level or Equivalent,10-20,0-35,1,120,N,Pass
+AAA,2014J,1430,M,Scotland,HE Qualification,0-10%,35-55,0,60,N,Pass
+AAA,2014J,1431,M,London Region,A Level or Equivalent,20-30%,35-55,0,60,N,Pass
+AAA,2014J,1432,F,South Region,HE Qualification,?,0-35,0,120,N,Fail
+AAA,2014J,1433,F,Scotland,Lower Than A Level,50-60%,35-55,0,120,N,Pass
+AAA,2014J,1434,M,London Region,A Level or Equivalent,?,35-55,0,120,N,Distinction
+AAA,2014J,1435,M,North Region,HE Qualification,?,0-35,0,60,N,Fail
+AAA,2014J,1436,M,Scotland,A Level or Equivalent,0-10%,35-55,0,60,N,Withdrawn
+AAA,2014J,1437,F,Scotland,Lower Than A Level,20-30%,0-35,0,120,N,Pass
+AAA,2014J,1438,F,North Region,Lower Than A Level,0-10%,35-55,1,120,N,Pass
+AAA,2014J,1439,M,Scotland,A Level or Equivalent,0-10%,55<=,1,60,N,Pass
+AAA,2014J,1440,M,North Region,HE Qualification,10-20,0-35,1,60,N,Distinction
+AAA,2014J,1441,F,London Region,A Level or Equivalent,90-100%,55<=,0,60,N,Withdrawn
+AAA,2014J,1442,F,South Region,Lower Than A Level,50-60%,0-35,0,60,Y,Distinction
+AAA,2014J,1443,M,Scotland,A Level or Equivalent,50-60%,35-55,1,120,N,Pass
+AAA,2014J,1444,F,Scotland,Lower Than A Level,20-30%,55<=,1,120,Y,Fail
+BBB,2013J,9000,F,London Region,Lower Than A Level,50-60%,0-35,1,120,N,Pass
+BBB,2013J,9001,M,South Region,A Level or Equivalent,0-10%,0-35,1,60,N,Pass
+BBB,2013J,9002,M,South Region,Lower Than A Level,?,35-55,0,60,N,Pass
+BBB,2013J,9003,M,Scotland,A Level or Equivalent,?,35-55,0,60,N,Pass
+BBB,2013J,9004,F,London Region,HE Qualification,50-60%,0-35,0,120,N,Pass
+BBB,2013J,9005,F,London Region,HE Qualification,10-20,35-55,1,60,N,Withdrawn
+BBB,2013J,9006,M,Wales,HE Qualification,10-20,0-35,1,120,N,Pass
+BBB,2013J,9007,F,Wales,Lower Than A Level,10-20,0-35,1,120,N,Fail
+BBB,2013J,1508,F,Wales,Lower Than A Level,50-60%,0-35,1,120,N,Pass
+BBB,2013J,1509,F,Wales,A Level or Equivalent,50-60%,0-35,0,120,Y,Distinction
+BBB,2013J,1510,M,Wales,Lower Than A Level,20-30%,0-35,0,120,N,Distinction
+BBB,2013J,1511,M,South Region,A Level or Equivalent,90-100%,55<=,1,120,N,Fail
+BBB,2013J,1512,F,London Region,HE Qualification,?,35-55,0,60,N,Distinction
+BBB,2013J,1513,F,Scotland,HE Qualification,20-30%,0-35,1,120,N,Pass
+BBB,2013J,1514,M,North Region,HE Qualification,90-100%,0-35,1,120,N,Pass
+BBB,2013J,1515,M,London Region,Lower Than A Level,50-60%,55<=,0,120,N,Pass
+BBB,2013J,1516,F,South Region,HE Qualification,20-30%,0-35,1,120,N,Fail
+BBB,2013J,1517,F,North Region,A Level or Equivalent,50-60%,0-35,0,120,N,Fail
+BBB,2013J,1518,M,South Region,Lower Than A Level,10-20,55<=,1,60,N,Pass
+BBB,2013J,1519,F,South Region,Lower Than A Level,?,55<=,1,60,N,Pass
+BBB,2013J,1520,F,Scotland,Lower Than A Level,90-100%,55<=,1,120,N,Fail
+BBB,2013J,1521,M,South Region,HE Qualification,50-60%,55<=,0,60,N,Withdrawn
+BBB,2013J,1522,M,South Region,HE Qualification,?,55<=,1,60,N,Fail
+BBB,2013J,1523,F,Scotland,Lower Than A Level,50-60%,55<=,0,60,N,Pass
+BBB,2013J,1524,F,London Region,Lower Than A Level,10-20,0-35,0,60,N,Fail
+BBB,2013J,1525,F,South Region,Lower Than A Level,?,0-35,1,60,N,Pass
+BBB,2013J,1526,M,North Region,A Level or Equivalent,50-60%,0-35,1,60,Y,Fail
+BBB,2013J,1527,F,South Region,HE Qualification,10-20,0-35,1,60,N,Pass
+BBB,2013J,1528,M,South Region,HE Qualification,10-20,0-35,0,120,N,Pass
+BBB,2013J,1529,M,Scotland,A Level or Equivalent,10-20,35-55,1,60,N,Distinction
+BBB,2013J,1530,F,North Region,HE Qualification,20-30%,0-35,1,120,N,Pass
+BBB,2013J,1531,F,London Region,HE Qualification,10-20,55<=,0,60,N,Pass
+BBB,2013J,1532,F,Wales,HE Qualification,?,35-55,1,120,N,Pass
+BBB,2013J,1533,F,London Region,Lower Than A Level,0-10%,0-35,0,60,N,Withdrawn
+BBB,2013J,1534,M,Wales,HE Qualification,?,0-35,1,60,N,Pass
+BBB,2013J,1535,F,Wales,Lower Than A Level,20-30%,0-35,1,60,N,Pass
+BBB,2013J,1536,F,South Region,Lower Than A Level,0-10%,0-35,0,120,N,Fail
+BBB,2013J,1537,M,Wales,HE Qualification,50-60%,0-35,1,120,N,Pass
+BBB,2013J,1538,M,North Region,Lower Than A Level,50-60%,0-35,0,120,N,Fail
+BBB,2013J,1539,M,Wales,Lower Than A Level,0-10%,55<=,0,120,N,Withdrawn
+BBB,2013J,1540,M,London Region,HE Qualification,90-100%,0-35,1,120,N,Pass
+BBB,2013J,1541,M,South Region,A Level or Equivalent,?,55<=,0,120,N,Pass
+BBB,2013J,1542,F,South Region,Lower Than A Level,20-30%,0-35,1,60,N,Pass
+BBB,2013J,1543,M,Scotland,Lower Than A Level,20-30%,0-35,0,120,N,Withdrawn
+BBB,2013J,1544,M,Wales,Lower Than A Level,50-60%,0-35,1,120,N,Pass
+BBB,2014J,1600,F,London Region,A Level or Equivalent,?,35-55,0,60,N,Withdrawn
+BBB,2014J,1601,M,North Region,HE Qualification,90-100%,55<=,0,120,N,Fail
+BBB,2014J,1602,F,London Region,HE Qualification,50-60%,0-35,0,60,N,Fail
+BBB,2014J,1603,F,South Region,HE Qualification,50-60%,0-35,1,120,Y,Pass
+BBB,2014J,1604,M,Scotland,HE Qualification,20-30%,35-55,1,60,N,Withdrawn
+BBB,2014J,1605,M,North Region,A Level or Equivalent,?,35-55,0,60,N,Fail
+BBB,2014J,1606,M,Scotland,A Level or Equivalent,0-10%,35-55,0,120,N,Fail
+BBB,2014J,1607,M,North Region,HE Qualification,?,0-35,1,60,N,Pass
+BBB,2014J,1608,F,London Region,Lower Than A Level,90-100%,35-55,1,120,N,Pass
+BBB,2014J,1609,F,South Region,A Level or Equivalent,?,35-55,0,60,N,Pass
+BBB,2014J,1610,F,Wales,HE Qualification,0-10%,55<=,1,120,N,Pass
+BBB,2014J,1611,M,Wales,A Level or Equivalent,0-10%,0-35,1,120,N,Withdrawn
+BBB,2014J,1612,M,Wales,HE Qualification,10-20,0-35,1,60,N,Fail
+BBB,2014J,1613,M,Scotland,A Level or Equivalent,50-60%,55<=,0,120,N,Pass
+BBB,2014J,1614,M,South Region,HE Qualification,0-10%,0-35,0,60,N,Pass
+BBB,2014J,1615,F,North Region,A Level or Equivalent,0-10%,0-35,1,60,N,Withdrawn
+BBB,2014J,1616,M,North Region,HE Qualification,?,55<=,1,120,N,Withdrawn
+BBB,2014J,1617,F,London Region,A Level or Equivalent,?,0-35,0,60,N,Fail
+BBB,2014J,1618,F,South Region,A Level or Equivalent,0-10%,35-55,1,120,N,Fail
+BBB,2014J,1619,F,North Region,HE Qualification,20-30%,35-55,1,120,N,Withdrawn
+BBB,2014J,1620,F,Wales,A Level or Equivalent,50-60%,0-35,1,120,N,Pass
+BBB,2014J,1621,M,North Region,A Level or Equivalent,0-10%,35-55,1,120,N,Withdrawn
+BBB,2014J,1622,M,London Region,A Level or Equivalent,?,55<=,1,120,N,Distinction
+BBB,2014J,1623,F,Scotland,HE Qualification,?,35-55,1,60,N,Pass
+BBB,2014J,1624,M,Wales,A Level or Equivalent,0-10%,0-35,1,60,N,Pass
+BBB,2014J,1625,F,Wales,HE Qualification,0-10%,55<=,1,120,N,Fail
+BBB,2014J,1626,M,Scotland,A Level or Equivalent,50-60%,55<=,1,60,N,Pass
+BBB,2014J,1627,F,Wales,A Level or Equivalent,?,35-55,1,120,N,Pass
+BBB,2014J,1628,M,South Region,HE Qualification,?,35-55,1,60,N,Pass
+BBB,2014J,1629,F,Wales,A Level or Equivalent,?,35-55,1,60,Y,Pass
+BBB,2014J,1630,F,Scotland,A Level or Equivalent,20-30%,55<=,0,120,N,Pass
+BBB,2014J,1631,F,South Region,HE Qualification,10-20,55<=,1,120,N,Withdrawn
+BBB,2014J,1632,M,Wales,HE Qualification,20-30%,55<=,1,60,N,Pass
+BBB,2014J,1633,F,South Region,A Level or Equivalent,?,35-55,0,120,N,Fail
+BBB,2014J,1634,M,North Region,Lower Than A Level,10-20,55<=,1,120,N,Distinction
+BBB,2014J,1635,F,North Region,A Level or Equivalent,0-10%,35-55,0,120,Y,Withdrawn
+BBB,2014J,1636,F,London Region,Lower Than A Level,?,35-55,0,120,N,Withdrawn
+BBB,2014J,1637,M,Scotland,A Level or Equivalent,90-100%,35-55,0,60,N,Fail
+BBB,2014J,1638,M,North Region,A Level or Equivalent,50-60%,35-55,1,120,N,Pass
+BBB,2014J,1639,M,London Region,HE Qualification,50-60%,55<=,0,120,N,Pass
+BBB,2014J,1640,F,Scotland,A Level or Equivalent,0-10%,35-55,1,120,N,Pass
+BBB,2014J,1641,M,Scotland,Lower Than A Level,0-10%,55<=,0,60,N,Pass
+BBB,2014J,1642,F,South Region,Lower Than A Level,20-30%,55<=,0,120,N,Fail
+BBB,2014J,1643,M,Scotland,HE Qualification,50-60%,0-35,0,60,N,Fail
+BBB,2014J,1644,M,South Region,Lower Than A Level,50-60%,0-35,0,120,N,Withdrawn
