@@ -58,7 +58,7 @@ def tuning(fs, cfg, out: Path):
     nj = cfg.get("n_jobs", 1)
     rows = []
     cols = list(fs.X.columns)
-    splits = cv_splits(fs.y, fs.student, r["abl_folds"], 0)
+    splits = cv_splits(fs.y, fs.student, r["abl_folds"], 0)[: r.get("tuning_outer_folds") or None]
     for m in ["rf", "xgb"]:
         t0 = time.time()
         for f, (tr, te) in enumerate(splits):
@@ -179,7 +179,7 @@ def run_ablations(tables, fs, cfg, out: Path, which: list[str] | None = None):
     if "waiting" in which:
         wm = list(dict.fromkeys(best_models(out, cfg, 2) + ["logreg"]))
         dfs = []
-        for spec in cfg["ablations"]["waiting_cutoffs"]:
+        for spec in cfg["_run"].get("waiting_cutoffs") or cfg["ablations"]["waiting_cutoffs"]:
             from .run import get_features
             f2 = fs if spec == cfg["cutoff"] else get_features(tables, cfg, spec)
             d = _cv(f2, cfg, wm, "waiting", spec)

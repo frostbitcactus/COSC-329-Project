@@ -47,6 +47,8 @@ def resolve(cfg: dict, quick: bool) -> dict:
            "abl_folds": q.get("folds", 3) if quick else a.get("folds", 10),
            "holdout_repeats": q.get("holdout_repeats", 2) if quick else s.get("holdout_repeats", 25),
            "tuning_iter": 2 if quick else a.get("tuning_iter", 20),
+           "tuning_outer_folds": 1 if quick else None,         # None = all folds of trial 0
+           "waiting_cutoffs": ["day0", cfg["cutoff"]] if quick else a.get("waiting_cutoffs"),
            "exact_svm_rows": min(1000, a.get("exact_svm_rows", 5000)) if quick else a.get("exact_svm_rows", 5000),
            "exact_svm_trials": 1 if quick else a.get("exact_svm_trials", 3),
            "temporal_seeds": 1 if quick else s.get("temporal_seeds", 5)}

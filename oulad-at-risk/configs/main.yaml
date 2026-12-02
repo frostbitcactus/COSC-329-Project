@@ -17,7 +17,7 @@ cv:
 quick:                          # python -m src.run --quick
   trials: 2
   folds: 3
-  n_rows: 4000                  # registrations subsampled (grouped by student)
+  n_rows: 3000                  # registrations subsampled (grouped by student)
   ablation_trials: 1
   holdout_repeats: 2
 

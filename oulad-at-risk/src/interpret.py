@@ -271,5 +271,5 @@ def run_interpret(tables, fs, cfg, out: Path):
     cal = calibration(fs, cfg, out, oof)
     eu = decision_analysis(cal, oof, cfg, out)
     fairness(fs, cal, oof, model, cfg, out)
-    importance(fs, cfg, out)
+    importance(fs, cfg, out, repeats=2 if cfg["_run"]["quick"] else 5)
     dashboard(fs, cal, model, cfg, out, eu)

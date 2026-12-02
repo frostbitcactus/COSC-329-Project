@@ -158,7 +158,65 @@ numbers) are logged at the end and feed the report's Discussion section.
   (label-free).
 - Anonymous student numbers are a seeded permutation; labels are only used in the "how did we do" block.
 
+## Quick mode (`--quick`)
+- 2 trials × 3 folds on a 3,000-registration subsample (sampled by whole students), written to `results/quick/`.
+  To stay under 2 minutes on real data: ablations use 1 trial, tuning uses 1 outer fold with 2 draws, the
+  cost-of-waiting step uses only day0 and midterm, the exact-SVM check uses 1,000 rows and 1 trial, and
+  permutation importance uses 2 repeats. Measured: 1.5 min on a 10-core Apple-silicon Mac (parquet cache warm).
+
 ## Observations
-- (quick mode, 4k rows) Naive Bayes has the highest precision (0.91) but the lowest recall (0.48): its
-  independence assumption over many correlated click counts makes its probabilities extreme, so at 0.5 it
-  flags only the most obvious cases.
+Numbers are from the full run (`results/tables/`) unless stated otherwise.
+
+1. **Naive Bayes is the outlier.** Highest precision (0.8762) but recall 0.5025, F1 0.6383, AUC 0.8471. Its
+   raw probabilities are badly calibrated (ECE 0.2061, Brier 0.2074; the reliability curve is non-monotone).
+   Many correlated click counts violate the independence assumption, so probabilities become extreme.
+   Isotonic calibration fixes it (ECE 0.0114), but its ranking stays the weakest.
+2. **The top four models are practically tied.** AUC: XGBoost 0.9050, RF 0.9049, SVM 0.9024, logreg 0.8998.
+   The differences (≤ 0.005) are smaller than the fold-to-fold SD (≈ 0.0062–0.0065).
+3. **SMOTE does not improve ranking.** AUC with/without SMOTE differs by ≤ 0.0014 for every model. It moves the
+   0.5 operating point: recall rises (logreg 0.7108 → 0.7870, SVM 0.7047 → 0.7812) and precision falls
+   (logreg 0.8352 → 0.7583, RF 0.8532 → 0.8081). F1 rises slightly (+0.002 to +0.007). **Class weights do
+   the same job** (F1 and AUC within ±0.004 of SMOTE) without synthetic data. A threshold choice
+   (see the EU analysis) achieves the same effect after the fact.
+4. **Assessment features carry the model.** Feature groups (XGBoost AUC): B 0.8440, B+C 0.8447, B+C+D 0.9023,
+   all 0.9051. Adding D gives +0.058; forum features (C) add ~0.000 beyond general clicks; demographics +
+   trajectory cluster add +0.003. `weighted_score` alone accounts for an AUC drop of 0.1207 when permuted
+   (next: `mean_score` 0.0134).
+5. **Demographics barely matter for accuracy.** Removing group A changes AUC by −0.0002 (SVM) to −0.0026
+   (XGBoost). An institution could drop them with little cost (relevant to the fairness discussion).
+6. **Logistic-regression coefficients flip signs under collinearity.** `tma_mean` (+0.9986) and `submit_ratio`
+   (+0.6551) get *risk-increasing* coefficients even though both are protective on their own; they are
+   strongly correlated with `weighted_score` (−1.8299) and `mean_score` (−1.4905). Individual coefficients
+   should not be read causally.
+7. **No "late surgers" exist at the midterm.** k = 4 by silhouette (0.5029; k = 3 gives 0.5007). The shape space
+   is dominated by *when students stop*: steady 87.1% (at-risk 28.6%), faders 8.7% (95.1%), pre-course only
+   1.2% (94.7%), early quitters 1.1% (94.6%), plus never started 1.9% (97.4%). Every non-steady archetype is
+   ≈ 95% at-risk, so archetypes mainly re-detect disengagement that the click features already capture
+   (trajectory-cluster permutation importance: 0.0011 for RF).
+8. **The temporal split costs ~0.02 AUC and reverses the ranking.** Training on 2013 and testing on 2014:
+   logreg 0.8859, NB 0.8468, RF 0.8837, SVM 0.8832, XGBoost 0.8806. The simplest model transfers best; the
+   training set is also less than half the size (10,639 rows) and module CCC is unseen.
+9. **Hold-out agrees with CV.** XGBoost AUC 0.9032–0.9037 and RF 0.9027–0.9042 at test sizes 10–30%; the SD
+   shrinks as the test set grows (XGBoost 0.0048 → 0.0031).
+10. **Tuning is not worth much.** On trial 0, tuning adds +0.0012 AUC for RF (gain SD 0.0011) and +0.0026 for
+    XGBoost (gain SD 0.0019). The tuned XGBoost prefers shallower trees (max_depth 3, 200 trees).
+11. **The Nystroem approximation costs nothing.** On the same 5,000-row subsample: Nystroem 0.8942 vs exact RBF
+    SVC 0.8934.
+12. **Cost of waiting.** XGBoost AUC: day 0 0.7121, first deadline 0.7878, 25% 0.8408, midterm 0.9051, 75%
+    0.9445. But the population shrinks as students leave: at-risk share 47.8% → 33.6%, and Withdrawn students
+    still enrolled fall from 7,067 (day 0) to 2,099 (midterm) to 728 (75%). Waiting improves accuracy mostly
+    by letting the easy cases reveal themselves — and removes the students you most wanted to reach.
+13. **The leakage trap is large.** With whole-course clicks and assessments on the same midterm students, AUC
+    jumps to 0.9622 (logreg) / 0.9691 (XGBoost), +0.06 over the honest pipeline. (Demonstration only.)
+14. **The top of the list is "already gone".** precision@5% ≈ 0.99 for every model except NB, but recall@10% is
+    only ≈ 0.27. The highest-risk students have usually stopped clicking and submitting weeks ago — easy to
+    detect, possibly too late to help. The actionable value is in the 0.3–0.8 risk band.
+15. **The EU-optimal threshold matches theory after calibration.** For XGBoost, the utility-maximising threshold
+    is 0.33 (= C/(eV)): 50.01 net utility per 100 students, contacting 40.6%. At 0.5 the utility is 47.06
+    (contacting 29.6%); at the F1-optimal 0.37 it is 49.69. The curve is flat: every threshold from 0.25 to 0.44 is within 1 utility point per 100 students of the optimum.
+16. **Fairness.** At threshold 0.5 the flagged rate tracks the base rate in every IMD band, and precision is flat
+    (0.809–0.858 across bands; 0.795 for missing IMD). Recall is higher in deprived bands (0–10%: 0.775) than affluent ones (90–100%: 0.675), and
+    lowest for students with missing IMD (0.569). Women have lower recall than men (0.685 vs 0.748); the 55+
+    group (n = 177) has the lowest precision (0.757). Disabled students: recall 0.763 vs 0.715.
+17. **Demo misses are instructive.** In AAA 2014J, 6 of the 34 flagged students passed; one (#190, risk 74%,
+    activity down 98% and silent for 23 days) finished with a Distinction — a break is not a dropout.
