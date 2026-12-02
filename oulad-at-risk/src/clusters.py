@@ -2,7 +2,8 @@
 
 * `TrajectoryCluster` — pipeline transformer. Takes the last `n_traj` columns (raw click bins), turns them
   into shape vectors (log1p, divided by the student's own total), fits k-means on the TRAINING fold only,
-  and replaces the bins with a one-hot cluster id.
+  and replaces the bins with a one-hot cluster id. Students with no clicks in the window (all-zero vector,
+  no shape) get their own extra "never started" column instead of a k-means cluster.
 * `archetype_analysis` — descriptive k-means on the full population (k ∈ 3..6 by silhouette + elbow),
   with per-cluster mean curves, size, at-risk rate and rule-based names.
 """
@@ -45,22 +46,27 @@ class TrajectoryCluster(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
         _, traj = self._split(X)
         if self.enabled and traj is not None:
-            k = min(self.k, len(traj))
-            self.km_ = KMeans(n_clusters=k, n_init=4, random_state=self.random_state).fit(shape_vectors(traj))
+            S = shape_vectors(traj)
+            active = S.sum(1) > 0
+            k = max(1, min(self.k, int(active.sum())))
+            self.km_ = KMeans(n_clusters=k, n_init=4, random_state=self.random_state).fit(S[active])
         return self
 
     def transform(self, X):
         rest, traj = self._split(X)
         if not self.enabled or traj is None:
             return rest
-        lab = self.km_.predict(shape_vectors(traj))
-        onehot = np.eye(self.km_.n_clusters)[lab]
+        S = shape_vectors(traj)
+        k = self.km_.n_clusters
+        lab = np.where(S.sum(1) > 0, self.km_.predict(S), k)       # k = "never started"
+        onehot = np.eye(k + 1)[lab]
         return np.hstack([rest, onehot])
 
     def feature_names(self, prefix_names: list[str]) -> list[str]:
         if not self.enabled or self.n_traj == 0:
             return list(prefix_names)
-        return list(prefix_names) + [f"traj_cluster_{i}" for i in range(self.km_.n_clusters)]
+        return list(prefix_names) + [f"traj_cluster_{i}" for i in range(self.km_.n_clusters)] + \
+            ["traj_never_started"]
 
 
 # ---------------------------------------------------------------- descriptive archetypes
@@ -81,58 +87,89 @@ def _profile(bins: np.ndarray, labels: np.ndarray, y: np.ndarray) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
-def name_clusters(prof: pd.DataFrame) -> dict[int, str]:
-    """Rule-based names from the mean shape: never started / faders / late surgers / steady.
+NEVER = "never started"
 
-    * never started: the cluster with the most all-zero students (if they are the majority of it)
-    * faders: most front-loaded (early_mass − late_mass highest)
-    * late surgers: most back-loaded
-    * the rest: steady (ordered by mean volume if there are several)
+
+def name_clusters(prof: pd.DataFrame) -> dict[int, str]:
+    """Rule-based names from each cluster's mean shape (bins = equal slices of day -14 .. cutoff).
+
+    b80 = first bin by which 80% of the cluster's click mass has happened.
+      never started   : no clicks in the window (explicit cluster, not k-means)
+      late surgers    : last-third mass exceeds first-third mass by > 0.10
+      steady          : b80 in the last quarter of the window (activity spread throughout)
+      pre-course only : > 50% of mass in bin 0 (the two weeks before the start)
+      early quitters  : b80 within the first quarter of the window
+      faders          : everything else (active early, then declining)
+    Duplicate names get a volume suffix.
     """
     names: dict[int, str] = {}
-    p = prof.copy()
-    zero = p.sort_values("zero_share", ascending=False).iloc[0]
-    if zero["zero_share"] > 0.5:
-        names[int(zero["cluster"])] = "never started"
-    rest = p[~p["cluster"].isin(names)].copy()
-    rest["tilt"] = rest["early_mass"] - rest["late_mass"]
-    if len(rest) >= 3:
-        names[int(rest.sort_values("tilt").iloc[-1]["cluster"])] = "faders"
-        names[int(rest.sort_values("tilt").iloc[0]["cluster"])] = "late surgers"
-    remaining = rest[~rest["cluster"].isin(names)].sort_values("mean_total_clicks", ascending=False)
-    if len(remaining) == 1:
-        names[int(remaining.iloc[0]["cluster"])] = "steady"
-    else:
-        labels = ["steady (high volume)", "steady (low volume)"] + [f"steady ({i})" for i in range(3, 10)]
-        for lab, (_, r) in zip(labels, remaining.iterrows()):
-            names[int(r["cluster"])] = lab
+    shape_cols = sorted(c for c in prof.columns if c.startswith("shape_"))
+    n_b = len(shape_cols)
+    for _, r in prof.iterrows():
+        c = int(r["cluster"])
+        if r.get("is_never", False):
+            names[c] = NEVER
+            continue
+        s = r[shape_cols].to_numpy(float)
+        cum = np.cumsum(s) / max(s.sum(), 1e-12)
+        b80 = int(np.argmax(cum >= 0.8))
+        third = max(1, n_b // 3)
+        if s[-third:].sum() - s[:third].sum() > 0.10:
+            names[c] = "late surgers"
+        elif b80 >= int(np.ceil(0.75 * n_b)) - 1:
+            names[c] = "steady"
+        elif s[0] > 0.5:
+            names[c] = "pre-course only"
+        elif b80 < n_b // 4:
+            names[c] = "early quitters"
+        else:
+            names[c] = "faders"
+    # disambiguate duplicates by volume
+    vol = prof.set_index("cluster")["mean_total_clicks"]
+    for nm in set(names.values()):
+        cs = [c for c, n in names.items() if n == nm]
+        if len(cs) > 1:
+            for i, c in enumerate(sorted(cs, key=lambda c: -vol[c])):
+                names[c] = f"{nm} ({'higher' if i == 0 else 'lower' if i == len(cs) - 1 else 'mid'} volume)"
     return names
 
 
+def assign_archetypes(km: KMeans, bins: np.ndarray) -> np.ndarray:
+    """k-means label for active students, km.n_clusters for never-started (all-zero) students."""
+    S = shape_vectors(bins)
+    return np.where(S.sum(1) > 0, km.predict(S), km.n_clusters)
+
+
 def fit_archetypes(bins: np.ndarray, y: np.ndarray, k: int, seed: int = 0):
-    """Fit k-means on shape vectors; return (model, labels, profile, names)."""
-    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(shape_vectors(bins))
-    prof = _profile(bins, km.labels_, y)
+    """Fit k-means on active students' shape vectors; return (model, labels, profile, names)."""
+    S = shape_vectors(bins)
+    active = S.sum(1) > 0
+    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(S[active])
+    labels = assign_archetypes(km, bins)
+    prof = _profile(bins, labels, y)
+    prof["is_never"] = prof["cluster"] == k
     names = name_clusters(prof)
     prof.insert(1, "name", prof["cluster"].map(names))
-    return km, km.labels_, prof, names
+    return km, labels, prof, names
 
 
 def archetype_analysis(fs, out_dir: str | Path, seed: int = 0, ks=(3, 4, 5, 6),
                        sil_sample: int = 10000) -> dict:
-    """Choose k by silhouette (elbow reported), fit on the full population, save tables."""
+    """Choose k by silhouette (elbow reported) on active students, fit, save tables."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     bins = fs.X[fs.groups["E"]].to_numpy()
     S = shape_vectors(bins)
+    act = S[S.sum(1) > 0]
     rng = np.random.default_rng(seed)
-    sample = rng.choice(len(S), size=min(sil_sample, len(S)), replace=False)
+    sample = rng.choice(len(act), size=min(sil_sample, len(act)), replace=False)
     sel = []
     for k in ks:
-        if k >= len(S):
+        if k >= len(act):
             continue
-        km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(S)
-        sil = silhouette_score(S[sample], km.labels_[sample]) if len(np.unique(km.labels_[sample])) > 1 else np.nan
+        km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(act)
+        lab = km.labels_[sample]
+        sil = silhouette_score(act[sample], lab) if len(np.unique(lab)) > 1 else np.nan
         sel.append({"k": k, "inertia": km.inertia_, "silhouette": sil})
     sel = pd.DataFrame(sel)
     sel.to_csv(out_dir / "cluster_selection.csv", index=False)
@@ -142,8 +179,8 @@ def archetype_analysis(fs, out_dir: str | Path, seed: int = 0, ks=(3, 4, 5, 6),
     assign = fs.meta[["code_module", "code_presentation", "id_student"]].copy()
     assign["cluster"] = labels
     assign["archetype"] = [names[c] for c in labels]
-    print("[clusters] selection\n" + sel.to_string(index=False))
-    print(f"[clusters] chosen k={best_k}\n" +
-          prof[["cluster", "name", "n", "share", "at_risk_rate", "mean_total_clicks", "zero_share",
+    print("[clusters] selection (active students)\n" + sel.to_string(index=False))
+    print(f"[clusters] chosen k={best_k} (+ never started)\n" +
+          prof[["cluster", "name", "n", "share", "at_risk_rate", "mean_total_clicks",
                 "early_mass", "late_mass"]].round(3).to_string(index=False))
     return {"k": best_k, "selection": sel, "profile": prof, "assign": assign, "names": names, "model": km}

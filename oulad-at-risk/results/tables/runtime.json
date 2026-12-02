@@ -1,5 +1,7 @@
 {
   "clusters": 13.4,
   "main": 1704.1,
-  "features": 8.5
+  "features": 8.5,
+  "splits": 405.6,
+  "ablations": 7431.8
 }

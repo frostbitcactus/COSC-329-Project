@@ -23,6 +23,21 @@ def test_quick_pipeline_end_to_end(cfg, tmp_path):
     assert (out / "tables" / "population.csv").exists()
 
 
+def test_quick_all_stages(cfg, tmp_path):
+    """Every stage (§6–§12) runs end to end on the fixtures in --quick mode and writes its outputs."""
+    c = _cfg(cfg, tmp_path / "all")
+    run(c, ["features", "main", "clusters", "splits", "ablations", "interpret", "figures"])
+    out = tmp_path / "all" / "quick"
+    for f in ["main_summary.csv", "archetypes.csv", "holdout_summary.csv", "temporal_summary.csv",
+              "ablation_smote.csv", "ablation_class_weight.csv", "ablation_demographics.csv",
+              "ablation_waiting.csv", "ablation_feature_groups.csv", "ablation_tuning.csv",
+              "exact_svm_check.csv", "ablation_leakage_trap.csv", "calibration.csv", "eu_thresholds.csv",
+              "capacity.csv", "fairness.csv", "importance_permutation.csv", "importance_logreg.csv"]:
+        assert (out / "tables" / f).exists(), f
+    assert (out / "dashboard" / "data.json").exists()
+    assert len(list((out / "figures").glob("*.png"))) == 12
+
+
 def test_quick_run_reproducible(cfg, tmp_path):
     for name in ("a", "b"):
         run(_cfg(cfg, tmp_path / name), ["main"])
