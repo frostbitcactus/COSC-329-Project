@@ -184,3 +184,4 @@ def archetype_analysis(fs, out_dir: str | Path, seed: int = 0, ks=(3, 4, 5, 6),
           prof[["cluster", "name", "n", "share", "at_risk_rate", "mean_total_clicks",
                 "early_mass", "late_mass"]].round(3).to_string(index=False))
     return {"k": best_k, "selection": sel, "profile": prof, "assign": assign, "names": names, "model": km}
+##Comment test
