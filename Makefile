@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 CFG ?= configs/main.yaml
 
-.PHONY: setup test eda features main clusters splits ablations interpret figures demo all quick
+.PHONY: setup test eda features main clusters splits ablations interpret figures demo dashboard all quick
 
 setup:            ## create venv + install pinned deps (macOS: brew install libomp for xgboost)
 	python3 -m venv .venv
@@ -36,8 +36,11 @@ interpret:        ## importance, fairness, calibration, EU, capacity, dashboard 
 figures:          ## results/figures/*.png (§12)
 	$(PY) -m src.run --config $(CFG) --stage figures
 
-demo:             ## advisor's call list (§12b)
-	$(PY) -m src.predict --module BBB --presentation 2014J --cutoff midterm --capacity 0.10
+demo:             ## advisor's call list (§12b) for the offering used in the video
+	$(PY) -m src.predict --module AAA --presentation 2014J --cutoff midterm --capacity 0.10
+
+dashboard:        ## dashboard/index.html from results/dashboard/*.json (re-scores call lists, ~45 s)
+	$(PY) -m src.build_dashboard --refresh
 
 all:              ## everything, in order
 	$(PY) -m src.run --config $(CFG) --stage all

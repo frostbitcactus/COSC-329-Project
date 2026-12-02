@@ -58,4 +58,7 @@ decision:                       # expected utility: contact if p*e*V > C
   capacities: [0.05, 0.10, 0.20]
 
 dashboard:
-  presentations: [[BBB, 2014J], [FFF, 2014J]]
+  presentations: [[BBB, 2014J], [FFF, 2014J]]   # data.json export (interpret stage, CV out-of-fold risk)
+  # dashboard/index.html call lists (scored like src.predict: trained on all other presentations)
+  call_lists: [[AAA, 2014J], [BBB, 2014J], [FFF, 2014J], [GGG, 2014J], [DDD, 2014J]]
+  default: [AAA, 2014J]                         # presentation the dashboard opens on

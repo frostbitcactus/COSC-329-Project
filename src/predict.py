@@ -158,30 +158,28 @@ def reasons_for(contrib: pd.DataFrame, X: pd.DataFrame, med: pd.Series, missed: 
     return out
 
 
-# ---------------------------------------------------------------- main
-def predict(module: str, presentation: str, cutoff: str = "midterm", capacity: float = 0.10,
-            model: str | None = None, config: str = "configs/main.yaml", raw_dir: str | None = None,
-            out_dir: str | None = None, n_jobs: int = -1, seed: int | None = None) -> pd.DataFrame:
-    t0 = time.time()
-    cfg = yaml.safe_load(Path(config).read_text())
-    cache = cfg["paths"]["cache_dir"]
-    if raw_dir:
-        cfg["paths"]["raw_dir"], cache = raw_dir, None
-    res = Path(out_dir or cfg["paths"]["results_dir"])
-    if model is None:
-        p = res / "tables" / "main_summary.csv"
-        model = "xgb"
-        if p.exists():
-            s = pd.read_csv(p)
-            model = s[s["model"].isin(cfg["models"])].sort_values("roc_auc_mean").iloc[-1]["model"]
-    seed = cfg.get("seed", 0) if seed is None else seed
+# ---------------------------------------------------------------- scoring
+def resolve_model(cfg, res: Path, model: str | None) -> str:
+    if model is not None:
+        return model
+    p = res / "tables" / "main_summary.csv"
+    if p.exists():
+        s = pd.read_csv(p)
+        return s[s["model"].isin(cfg["models"])].sort_values("roc_auc_mean").iloc[-1]["model"]
+    return "xgb"
 
-    tables = load_tables(cfg["paths"]["raw_dir"], cache)
-    cuts = compute_cutoffs(tables, cutoff)
+
+def score_presentation(module: str, presentation: str, cfg: dict, tables: dict, cuts: pd.Series, fs,
+                       cutoff: str = "midterm", model: str = "xgb", n_jobs: int = -1,
+                       seed: int | None = None) -> tuple[pd.DataFrame, dict]:
+    """Train on every OTHER presentation and score ALL students of this one.
+
+    Returns one row per enrolled student (anonymised `student` number, calibrated risk, archetype, three
+    reasons, true outcome) plus a private `id_student` column for joins, and a dict of run facts."""
+    seed = cfg.get("seed", 0) if seed is None else seed
     if (module, presentation) not in cuts.index:
         raise SystemExit(f"unknown presentation {module} {presentation}; choose from "
                          f"{', '.join(f'{a} {b}' for a, b in cuts.index)}")
-    fs = build_feature_matrix(tables, cuts, cfg, spec=cutoff)
     is_te = ((fs.meta["code_module"] == module) & (fs.meta["code_presentation"] == presentation)).to_numpy()
     tr, te = np.where(~is_te)[0], np.where(is_te)[0]
     cols = list(fs.X.columns)
@@ -219,13 +217,39 @@ def predict(module: str, presentation: str, cutoff: str = "midterm", capacity: f
     df = pd.DataFrame({"student": anon, "risk": risk, "archetype": arche,
                        "reason_1": [r[0] for r in reasons], "reason_2": [r[1] for r in reasons],
                        "reason_3": [r[2] for r in reasons], "outcome": fs.meta.loc[te, "final_result"].to_numpy(),
-                       "at_risk": yte})
+                       "at_risk": yte, "id_student": fs.meta.loc[te, "id_student"].to_numpy()})
+    info = {"module": module, "presentation": presentation, "cutoff": cutoff,
+            "cutoff_day": int(cuts.loc[(module, presentation)]), "model": model,
+            "n_students": int(len(te)), "n_train": int(len(tr)), "n_presentations": int(cuts.size),
+            "at_risk_rate": float(yte.mean())}
+    return df, info
+
+
+# ---------------------------------------------------------------- main
+def predict(module: str, presentation: str, cutoff: str = "midterm", capacity: float = 0.10,
+            model: str | None = None, config: str = "configs/main.yaml", raw_dir: str | None = None,
+            out_dir: str | None = None, n_jobs: int = -1, seed: int | None = None) -> pd.DataFrame:
+    t0 = time.time()
+    cfg = yaml.safe_load(Path(config).read_text())
+    cache = cfg["paths"]["cache_dir"]
+    if raw_dir:
+        cfg["paths"]["raw_dir"], cache = raw_dir, None
+    res = Path(out_dir or cfg["paths"]["results_dir"])
+    model = resolve_model(cfg, res, model)
+
+    tables = load_tables(cfg["paths"]["raw_dir"], cache)
+    cuts = compute_cutoffs(tables, cutoff)
+    fs = build_feature_matrix(tables, cuts, cfg, spec=cutoff)
+    df, info = score_presentation(module, presentation, cfg, tables, cuts, fs, cutoff, model, n_jobs, seed)
+    df = df.drop(columns="id_student")
+    risk, yte = df["risk"].to_numpy(), df["at_risk"].to_numpy()
     sel = top_k_mask(risk, capacity)
-    calls = df[sel].sort_values("risk", ascending=False).reset_index(drop=True)
+    calls = df[sel].sort_values("risk", ascending=False, kind="stable").reset_index(drop=True)
     calls.index = calls.index + 1
+    te, tr = np.arange(info["n_students"]), np.arange(info["n_train"])
 
     # ---- print
-    cut_day = int(cuts.loc[(module, presentation)])
+    cut_day = info["cutoff_day"]
     d = cfg["decision"]
     th = eu_threshold(d["C"], d["V"], d["e"])
     line = "=" * 96

@@ -157,6 +157,23 @@ numbers) are logged at the end and feed the report's Discussion section.
   families with a meaningful text are shown. Cohort comparisons use the medians of the scored presentation
   (label-free).
 - Anonymous student numbers are a seeded permutation; labels are only used in the "how did we do" block.
+- The call list is sorted with a stable sort, so students with equal risk (isotonic calibration produces
+  plateaus) keep a fixed order and the terminal and dashboard show identical ranks.
+
+## Dashboard (`src/build_dashboard.py` → `dashboard/index.html`)
+- One self-contained HTML file (inline CSS/JS, plain SVG, data embedded as a JSON block). It works from
+  `file://` with no server, CDN or fonts.
+- **Call lists use the demo model, not the CV out-of-fold risk in `data.json`.** Each offering in
+  `dashboard.call_lists` is scored by `src.predict.score_presentation` (trained on the other 21 offerings), so
+  the dashboard's ranks, student numbers, risks and reasons match `python -m src.predict` exactly. This
+  matters in the video, where the same students are shown in both. `data.json` still supplies the archetype
+  cards, the main-experiment metrics and the EU defaults.
+- The archetype cards show the full-population clustering (k = 5, from `src/clusters.py`). The per-offering
+  counts on the cards come from the call-list model's own k-means (fitted on the other offerings) and are
+  labelled as such.
+- Precision, recall and "missed" KPIs use true outcomes (like the demo's "how did we do"). The net-utility
+  KPI is the model's own estimate, Σ(p·e·V − C) over the students called, which needs no labels.
+- Only a light theme is provided, so that a screen recording looks the same whatever the OS appearance.
 
 ## Quick mode (`--quick`)
 - 2 trials × 3 folds on a 3,000-registration subsample (sampled by whole students), written to `results/quick/`.

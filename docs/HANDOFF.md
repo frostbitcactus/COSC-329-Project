@@ -18,7 +18,7 @@ labelled; they have not been rounded away.
   - §11 importance, fairness, calibration, EU, capacity and the dashboard export
   - §12 all 12 figures
   - §12b the demo
-  - §13 34 tests, all passing
+  - §13 36 tests, all passing
 - **Known bugs:** none. Limitations are listed in README → "Project and bug status". The main ones: forum data
   is clicks only; calibration, EU, fairness and capacity use trial-0 out-of-fold predictions; the temporal SD
   comes from model seeds only.
@@ -35,7 +35,7 @@ labelled; they have not been rounded away.
   | figures | 8.0 s |
   | **Total** | **≈ 9,904 s ≈ 2 h 45 min** |
 
-  `--quick` (all stages) takes 1.5 min. The demo takes about 30 s.
+  `--quick` (all stages) takes 1.5 min. The demo takes 15–20 s with a warm cache (17 s wall-clock measured).
 - **Versions** (`results/tables/environment.json`): Python 3.12.2 on macOS-15.7.2-arm64, pandas 3.1.2,
   numpy 2.5.5, scikit-learn 1.9.1, imbalanced-learn 0.14.2, xgboost 3.4.1, matplotlib 3.11.2.
 
@@ -358,13 +358,16 @@ These are copied from `docs/decisions.md` → Observations; numbers are from the
 
 ## 7. Demo
 
-**Command with the clearest story.** I tried three presentations:
+**Command with the clearest story.** I tried five presentations at the midterm, 10% capacity
+(`make dashboard` prints this comparison):
 
-| Presentation | Capacity | Precision | Base rate | Recall | List length | Notes |
-|---|---|---|---|---|---|---|
-| **AAA 2014J** | 10% | 82.4% | 23.8% | 35.4% | 34 students | **chosen** |
-| GGG 2014J | 10% | 100% | 32.1% | 31.4% | 66 | |
-| BBB 2014J | 5% | 100% | 32.0% | 15.7% | 85 | 170 rows at 10%, too long for camera |
+| Presentation | Cutoff day | Enrolled | Base rate | Precision@10% | Recall@10% | List length | Notes |
+|---|---|---|---|---|---|---|---|
+| **AAA 2014J** | 117 | 332 | 23.8% | 82.4% | 35.4% | 34 | **chosen** |
+| BBB 2014J | 110 | 1,693 | 32.0% | 95.3% | 29.9% | 170 | too long for camera |
+| FFF 2014J | 136 | 1,628 | 31.4% | 99.4% | 31.7% | 163 | too long for camera |
+| GGG 2014J | 124 | 654 | 32.1% | 100.0% | 31.4% | 66 | no misses to discuss |
+| DDD 2014J | 146 | 1,286 | 38.4% | 100.0% | 26.1% | 129 | no misses to discuss |
 
 AAA 2014J is the best for video: the list fits on screen, it gives a 3.5× lift over the base rate, and it has
 real misses to discuss.
@@ -374,7 +377,7 @@ real misses to discuss.
 ```
 
 Full console output (`results/demo/AAA_2014J_console.txt`; the list is also in `results/demo/AAA_2014J.csv`
-with true outcomes):
+with true outcomes). Students with equal risk keep a stable order, so the dashboard shows the same ranks:
 
 ```
 ================================================================================================
@@ -386,46 +389,46 @@ with true outcomes):
 
    #  student   risk  archetype       reasons
  ---  -------  -----  --------------- ----------------------------------------------------------
-   1  #    68   >99%  faders          avg score 13 vs. cohort 60, missed TMA 2 +1; clicks down 99% vs. cohort; no clicks in 83 days
-   2  #   164   >99%  faders          nothing submitted (3 due); no clicks in 99 days; clicks down 82% vs. cohort
-   3  #   231   >99%  faders          avg score 9 vs. cohort 60, missed TMA 2 +1; no clicks in 65 days; clicks down 87% vs. cohort
+   1  #   164   >99%  faders          nothing submitted (3 due); no clicks in 99 days; clicks down 82% vs. cohort
+   2  #   231   >99%  faders          avg score 9 vs. cohort 60, missed TMA 2 +1; no clicks in 65 days; clicks down 87% vs. cohort
+   3  #    68   >99%  faders          avg score 13 vs. cohort 60, missed TMA 2 +1; clicks down 99% vs. cohort; no clicks in 83 days
    4  #    71   >99%  faders          avg score 5 vs. cohort 60, missed TMA 2 +1; no clicks in 98 days; clicks down 97% vs. cohort
-   5  #   235   >99%  faders          avg score 7 vs. cohort 60, missed TMA 2 +1; no clicks in 63 days; activity down 89% in last 2 weeks
-   6  #   160   >99%  faders          nothing submitted (3 due); no clicks in 83 days; activity down 96% in last 2 weeks
-   7  #   197   >99%  faders          nothing submitted (3 due); no clicks in 60 days; clicks down 85% vs. cohort
+   5  #   160   >99%  faders          nothing submitted (3 due); no clicks in 83 days; activity down 96% in last 2 weeks
+   6  #   197   >99%  faders          nothing submitted (3 due); no clicks in 60 days; clicks down 85% vs. cohort
+   7  #   235   >99%  faders          avg score 7 vs. cohort 60, missed TMA 2 +1; no clicks in 63 days; activity down 89% in last 2 weeks
    8  #   244   >99%  faders          nothing submitted (3 due); no clicks in 94 days; clicks down 100% vs. cohort
    9  #   325    99%  faders          avg score 14 vs. cohort 60, missed TMA 2 +1; no clicks in 62 days; activity down 94% in last 2 weeks
-  10  #   133    98%  faders          avg score 17 vs. cohort 60, missed TMA 2 +1; no clicks in 63 days; activity down 95% in last 2 weeks
-  11  #   137    98%  faders          avg score 15 vs. cohort 60, missed TMA 2 +1; activity down 98% in last 2 weeks; no clicks in 24 days
-  12  #    24    98%  steady          nothing submitted (3 due); no clicks in 50 days; activity down 88% in last 2 weeks
+  10  #   137    98%  faders          avg score 15 vs. cohort 60, missed TMA 2 +1; activity down 98% in last 2 weeks; no clicks in 24 days
+  11  #    24    98%  steady          nothing submitted (3 due); no clicks in 50 days; activity down 88% in last 2 weeks
+  12  #   133    98%  faders          avg score 17 vs. cohort 60, missed TMA 2 +1; no clicks in 63 days; activity down 95% in last 2 weeks
   13  #   286    94%  faders          avg score 40 vs. cohort 60, missed TMA 3; clicks down 100% vs. cohort; no clicks in 107 days
-  14  #    67    94%  faders          avg score 36 vs. cohort 60; clicks down 86% vs. cohort; no clicks in 66 days
-  15  #   192    94%  steady          avg score 24 vs. cohort 60, missed TMA 3; no clicks in 30 days; activity down 87% in last 2 weeks
+  14  #   192    94%  steady          avg score 24 vs. cohort 60, missed TMA 3; no clicks in 30 days; activity down 87% in last 2 weeks
+  15  #    67    94%  faders          avg score 36 vs. cohort 60; clicks down 86% vs. cohort; no clicks in 66 days
   16  #   290    91%  steady          avg score 24 vs. cohort 60, missed TMA 3; no clicks in 20 days; 2 late submission(s)
   17  #    90    91%  steady          avg score 33 vs. cohort 60, missed TMA 3; activity down 97% in last 2 weeks; 2 late submission(s)
   18  #    80    89%  faders          nothing submitted (3 due); activity down 87% in last 2 weeks; repeat attempt (1 previous)
   19  #   161    88%  steady          avg score 13 vs. cohort 60, missed TMA 2 +1; activity down 97% in last 2 weeks; repeat attempt (1 previous)
   20  #   184    80%  faders          avg score 24 vs. cohort 60, missed TMA 3; no clicks in 36 days; activity down 96% in last 2 weeks
   21  #   135    80%  steady          avg score 12 vs. cohort 60, missed TMA 1 +1; clicks down 74% vs. cohort; registered later than most (day -37 vs. -66)
-  22  #    89    77%  steady          avg score 12 vs. cohort 60, missed TMA 2 +1; 1 late submission(s); registered later than most (day -38 vs. -66)
-  23  #    13    77%  steady          avg score 34 vs. cohort 60, missed TMA 3; no clicks in 22 days; activity down 94% in last 2 weeks
-  24  #   177    77%  steady          avg score 13 vs. cohort 60, missed TMA 2 +1; clicks down 72% vs. cohort; heavy load (120 credits)
+  22  #    13    77%  steady          avg score 34 vs. cohort 60, missed TMA 3; no clicks in 22 days; activity down 94% in last 2 weeks
+  23  #   177    77%  steady          avg score 13 vs. cohort 60, missed TMA 2 +1; clicks down 72% vs. cohort; heavy load (120 credits)
+  24  #    89    77%  steady          avg score 12 vs. cohort 60, missed TMA 2 +1; 1 late submission(s); registered later than most (day -38 vs. -66)
   25  #     1    76%  steady          avg score 29 vs. cohort 60, missed TMA 3; activity down 60% in last 2 weeks; 1 late submission(s)
-  26  #    17    75%  steady          avg score 33 vs. cohort 60, missed TMA 3; activity down 88% in last 2 weeks; clicks down 26% vs. cohort
-  27  #   127    75%  steady          avg score 15 vs. cohort 60, missed TMA 2 +1; clicks down 44% vs. cohort; activity down 21% in last 2 weeks
+  26  #   127    75%  steady          avg score 15 vs. cohort 60, missed TMA 2 +1; clicks down 44% vs. cohort; activity down 21% in last 2 weeks
+  27  #    17    75%  steady          avg score 33 vs. cohort 60, missed TMA 3; activity down 88% in last 2 weeks; clicks down 26% vs. cohort
   28  #   317    75%  early quitters  no clicks in 80 days; clicks down 98% vs. cohort; few forum clicks (4 vs. cohort 86)
   29  #   190    74%  steady          activity down 98% in last 2 weeks; no clicks in 23 days; registered later than most (day -38 vs. -66)
   30  #   214    74%  steady          avg score 25 vs. cohort 60, missed TMA 3; clicks down 76% vs. cohort; few forum clicks (15 vs. cohort 86)
   31  #   124    66%  steady          avg score 41 vs. cohort 60, missed TMA 3; activity down 92% in last 2 weeks; no clicks in 12 days
-  32  #   311    66%  faders          avg score 19 vs. cohort 60, missed TMA 3; few forum clicks (3 vs. cohort 86); activity down 79% in last 2 weeks
+  32  #    38    66%  faders          avg score 30 vs. cohort 60, missed TMA 3; clicks down 61% vs. cohort; activity down 45% in last 2 weeks
   33  #   254    66%  steady          avg score 24 vs. cohort 60, missed TMA 3; activity down 30% in last 2 weeks; heavy load (300 credits)
-  34  #    38    66%  faders          avg score 30 vs. cohort 60, missed TMA 3; clicks down 61% vs. cohort; activity down 45% in last 2 weeks
+  34  #   311    66%  faders          avg score 19 vs. cohort 60, missed TMA 3; few forum clicks (3 vs. cohort 86); activity down 79% in last 2 weeks
 ================================================================================================
  HOW DID WE DO (true outcomes revealed)
    precision@10%: 82.4% of the 34 students called did fail/withdraw (base rate 23.8%)
    recall@10%:    the list contains 35.4% of all 79 at-risk students
    expected-utility threshold C/(eV) = 1/(0.3×10) = 0.33: 106 students (31.9%) exceed it; 50.9% of them were truly at risk
-   (runtime 32 s)
+   (runtime 14 s)
 ================================================================================================
 ```
 
@@ -473,6 +476,15 @@ missed TMA 3, and they still passed.
 - **Per-fold raw files** (`results/raw/`): `main_folds.csv`, `holdout_runs.csv`, `temporal_runs.csv`,
   `ablation_*_folds.csv`, `exact_svm_folds.csv`. The out-of-fold parquet files are gitignored and regenerated
   by `make main` / `make interpret`.
+
+**Video materials:** [`docs/DEMO.md`](DEMO.md) (setup checklist, run sheet, word-for-word script, fallback plan)
+and [`docs/demo_slides.html`](demo_slides.html) (3 slides: title, pipeline, progress).
+
+**Interactive dashboard:** [`dashboard/index.html`](../dashboard/index.html) (1.04 MB, self-contained, opens by
+double-click), built by `make dashboard` from `data.json` plus `results/dashboard/call_lists.json`. It
+covers AAA, BBB, DDD, FFF and GGG 2014J (opens on AAA 2014J). Risks, ranks and student numbers match
+`src.predict`. Screenshots: `docs/img/dashboard.png` (default) and `docs/img/dashboard_revealed.png`
+(outcomes revealed, #190 selected).
 
 **Dashboard export:** `results/dashboard/data.json` (818,244 bytes ≈ 0.82 MB, compact JSON). It covers BBB 2014J
 (1,693 students) and FFF 2014J (1,628), 3,321 students in total. Schema:

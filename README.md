@@ -62,8 +62,9 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 | Design decisions + observations | [`docs/decisions.md`](docs/decisions.md) |
 | Handoff summary (for report/slides/video) | [`docs/HANDOFF.md`](docs/HANDOFF.md) |
 | Report | written separately (not in this repo) |
-| Slides + demo video | written separately (not in this repo) |
-| Interactive dashboard | built separately from `results/dashboard/data.json` |
+| Interactive dashboard | [`dashboard/index.html`](dashboard/index.html), one self-contained file (see [Dashboard](#dashboard)) |
+| Demo video materials | [`docs/DEMO.md`](docs/DEMO.md) (run sheet + script) and [`docs/demo_slides.html`](docs/demo_slides.html) (3 slides) |
+| Report slides + demo video | made separately (not in this repo) |
 
 ---
 
@@ -82,7 +83,7 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 | §11 Importance, fairness, calibration, EU, capacity, dashboard export | ✅ |
 | §12 Figures 1–12 | ✅ |
 | §12b Demo command | ✅ (~30 s) |
-| §13 Tests | ✅ 34 passing |
+| §13 Tests | ✅ 36 passing |
 
 **Known issues and limitations**
 - **No open bugs.** pytest prints a harmless `Nystroem n_components > n_samples` warning on the tiny fixtures.
@@ -106,7 +107,7 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 COSC-329-Project/
 ├── CLAUDE.md                  build specification
 ├── README.md                  this file
-├── Makefile                   setup / test / eda / features / main / clusters / splits / ablations / interpret / figures / demo / all / quick
+├── Makefile                   setup / test / eda / features / main / clusters / splits / ablations / interpret / figures / demo / dashboard / all / quick
 ├── requirements.txt           pinned versions
 ├── configs/main.yaml          cutoff, trials, folds, model params, EU defaults, quick-mode sizes
 ├── data/                      (gitignored) raw/ = 7 OULAD CSVs, cache/ = parquet cache
@@ -126,7 +127,10 @@ COSC-329-Project/
 │   ├── interpret.py           calibration, EU, capacity, fairness, importance, dashboard (§11)
 │   ├── figures.py             figures 1–12 (§12)
 │   ├── predict.py             the advisor's call list demo (§12b)
+│   ├── build_dashboard.py     scores the dashboard offerings and writes dashboard/index.html
+│   ├── dashboard_template.html  HTML/CSS/JS of the dashboard (data is injected by build_dashboard.py)
 │   └── run.py                 orchestrator: python -m src.run --stage … [--quick]
+├── dashboard/index.html       interactive dashboard (open by double-clicking)
 ├── tests/                     pytest suite on synthetic fixtures (§13)
 │   ├── fixtures/              7 tiny OULAD-shaped CSVs (+ make_fixtures.py generator)
 │   └── test_*.py
@@ -134,11 +138,14 @@ COSC-329-Project/
 │   ├── tables/                every summary table (CSV) + runtime.json + environment.json
 │   ├── figures/               01–12 PNGs, 150 dpi
 │   ├── raw/                   per-fold / per-run CSVs (parquet OOF files are gitignored)
-│   ├── dashboard/data.json    anonymised dashboard export (0.82 MB)
+│   ├── dashboard/             data.json (interpret export, 0.82 MB) + call_lists.json (dashboard scores, 1.0 MB)
 │   └── demo/                  call-list CSVs + console output of the chosen demo
 └── docs/
     ├── decisions.md           every choice + tradeoff, and Observations
-    └── HANDOFF.md             one-file summary for the report / slides / video session
+    ├── HANDOFF.md             one-file summary for the report / slides / video session
+    ├── DEMO.md                demo-video run sheet and word-for-word script
+    ├── demo_slides.html       3-slide deck for the video (arrow keys)
+    └── img/                   dashboard screenshots
 ```
 
 | Output | Produced by | Files |
@@ -153,9 +160,32 @@ COSC-329-Project/
 | Capacity (precision@k) | `decision.py` | `tables/capacity.csv` |
 | Fairness | `interpret.py` | `tables/fairness.csv` |
 | Importance | `interpret.py` | `tables/importance_permutation.csv`, `tables/importance_logreg.csv` |
-| Dashboard | `interpret.py` | `dashboard/data.json` |
+| Dashboard data | `interpret.py` | `dashboard/data.json` |
+| Interactive dashboard | `build_dashboard.py` | `dashboard/call_lists.json`, `../dashboard/index.html` |
 | Figures | `figures.py` | `figures/01…12_*.png` |
 | Demo | `predict.py` | `demo/<module>_<presentation>.csv` |
+
+---
+
+## Dashboard
+
+![The dashboard at 1440×900](docs/img/dashboard.png)
+
+**How to open:** double-click [`dashboard/index.html`](dashboard/index.html). It opens in any browser and works
+offline, with no server and no install.
+
+It shows the advisor's call list for one course offering at the midterm cutoff (AAA 2014J by default; also
+BBB, DDD, FFF and GGG 2014J). You can do the following:
+- set how many students the advisor can call, or switch to "call everyone above the expected-utility
+  threshold" and change C, V and e;
+- watch the precision, recall, missed and net-utility tiles update;
+- click a student to see their weekly clicks against the cohort average;
+- turn on **Reveal outcomes** to see who actually failed or withdrew (misses are highlighted in amber,
+  see [`docs/img/dashboard_revealed.png`](docs/img/dashboard_revealed.png)).
+
+The ranks, student numbers, risks and reasons are the same as `python -m src.predict`. Rebuild with
+`make dashboard`. URL hash options for screenshots: `#p=BBB%202014J`, `#cap=20`, `#mode=eu`, `#reveal`,
+`#student=190`.
 
 ---
 
@@ -168,10 +198,11 @@ git clone https://github.com/frostbitcactus/COSC-329-Project.git
 cd COSC-329-Project
 make setup                     # .venv + pinned requirements
 # download the OULAD zip from https://archive.ics.uci.edu/dataset/349 and extract the 7 CSVs to data/raw/
-make test                      # 34 tests on synthetic fixtures, ~30-40 s, no OULAD needed
+make test                      # 36 tests on synthetic fixtures, ~30-40 s, no OULAD needed
 make quick                     # every stage on a 3k-row subsample -> results/quick/, ~1.5 min
 make all                       # the full run -> results/, ~2 h 45 min
-make demo                      # advisor's call list for BBB 2014J
+make demo                      # advisor's call list for AAA 2014J (~15-30 s)
+make dashboard                 # rebuild dashboard/index.html (~45 s)
 ```
 
 Individual stages (each reads the outputs of earlier ones from `results/`):
@@ -186,7 +217,8 @@ Individual stages (each reads the outputs of earlier ones from `results/`):
 | `make interpret` | calibration, EU, capacity, fairness, importance, dashboard | 5.5 min |
 | `make figures` | 12 PNGs from saved tables | 0.1 min |
 | `make eda` | regenerate + execute the EDA notebook | ~0.5 min |
-| `python -m src.predict --module AAA --presentation 2014J --capacity 0.10` | demo call list | ~30 s |
+| `python -m src.predict --module AAA --presentation 2014J --capacity 0.10` | demo call list | 15–30 s |
+| `make dashboard` | re-score 5 offerings + write `dashboard/index.html` | 0.7 min |
 
 \* Measured on a 10-core Apple-silicon Mac with `n_jobs: 8`. Total ≈ 2 h 45 min. Stage `ablations` needs
 `main` to have run (it picks the best two models for the cost-of-waiting curve), and `interpret` needs
@@ -215,6 +247,7 @@ The unit and integration tests run on tiny synthetic fixtures (`tests/fixtures/`
 | `test_decision.py` | EU threshold formula, net utility, precision@k / recall@k toy examples, optimum ≈ C/(eV) under perfect calibration |
 | `test_pipeline_smoke.py` | `--quick` runs **all stages** end to end and writes every table + 12 figures; two runs give identical summaries |
 | `test_predict_smoke.py` | the demo prints a non-empty, risk-sorted call list for xgb, logreg and svm |
+| `test_dashboard.py` | `dashboard/index.html` exists, is < 5 MB, has no external scripts, and its embedded JSON parses (strict, no NaN) with anonymised students in call-list order; the builder round-trips data safely |
 
 **Model-level acceptance criteria**, all met:
 1. **Every model beats a stratified dummy on ROC-AUC.** Lowest model AUC is 0.8471 (NB) vs. 0.4998 for the dummy
