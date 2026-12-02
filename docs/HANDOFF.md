@@ -359,7 +359,7 @@ These are copied from `docs/decisions.md` → Observations; numbers are from the
 ## 7. Demo
 
 **Command with the clearest story.** I tried five presentations at the midterm, 10% capacity
-(`make dashboard` prints this comparison):
+(the dashboard build printed this comparison when it scored all five):
 
 | Presentation | Cutoff day | Enrolled | Base rate | Precision@10% | Recall@10% | List length | Notes |
 |---|---|---|---|---|---|---|---|
@@ -480,9 +480,9 @@ missed TMA 3, and they still passed.
 **Video materials:** [`docs/DEMO.md`](DEMO.md) (setup checklist, run sheet, word-for-word script, fallback plan)
 and [`docs/demo_slides.html`](demo_slides.html) (3 slides: title, pipeline, progress).
 
-**Interactive dashboard:** [`dashboard/index.html`](../dashboard/index.html) (1.04 MB, self-contained, opens by
+**Interactive dashboard:** [`dashboard/index.html`](../dashboard/index.html) (0.09 MB, self-contained, opens by
 double-click), built by `make dashboard` from `data.json` plus `results/dashboard/call_lists.json`. It
-covers AAA, BBB, DDD, FFF and GGG 2014J (opens on AAA 2014J). Risks, ranks and student numbers match
+shows AAA 2014J only (more offerings can be added in `configs/main.yaml`). Risks, ranks and student numbers match
 `src.predict`. Screenshots: `docs/img/dashboard.png` (default) and `docs/img/dashboard_revealed.png`
 (outcomes revealed, #190 selected).
 

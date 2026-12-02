@@ -60,5 +60,5 @@ decision:                       # expected utility: contact if p*e*V > C
 dashboard:
   presentations: [[BBB, 2014J], [FFF, 2014J]]   # data.json export (interpret stage, CV out-of-fold risk)
   # dashboard/index.html call lists (scored like src.predict: trained on all other presentations)
-  call_lists: [[AAA, 2014J], [BBB, 2014J], [FFF, 2014J], [GGG, 2014J], [DDD, 2014J]]
+  call_lists: [[AAA, 2014J]]                   # add e.g. [BBB, 2014J] to score more offerings
   default: [AAA, 2014J]                         # presentation the dashboard opens on

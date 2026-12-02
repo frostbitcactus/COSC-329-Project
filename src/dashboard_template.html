@@ -34,8 +34,6 @@
   /* header */
   header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
   .pres { display: flex; align-items: center; gap: 12px; }
-  select { font: inherit; font-weight: 600; padding: 7px 12px; border: 1px solid var(--axis); border-radius: 8px;
-           background: var(--surface); color: var(--ink); }
 
   /* controls: one bar */
   .controls { display: flex; align-items: center; gap: 28px; padding: 12px 20px; margin-bottom: 14px; flex-wrap: wrap; position: relative; }
@@ -44,11 +42,6 @@
   .cap input { flex: 1; }
   .cap .val { font-weight: 700; white-space: nowrap; min-width: 128px; text-align: right; }
   input[type=range] { accent-color: var(--ink); height: 26px; margin: 0; }
-  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
-  .seg button { font: inherit; font-size: 15px; border: 0; background: var(--surface); color: var(--ink2); padding: 6px 12px; cursor: pointer; }
-  .seg button + button { border-left: 1px solid var(--axis); }
-  .seg button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
-  .is-off { opacity: .4; }
   details.costs { position: relative; }
   details.costs summary { cursor: pointer; list-style: none; color: var(--ink2); white-space: nowrap; }
   details.costs summary::-webkit-details-marker { display: none; }
@@ -172,11 +165,7 @@
 <div class="wrap" id="app">
   <header>
     <h1>The Advisor's Monday — who should we call at midterm?</h1>
-    <div class="pres">
-      <label class="muted" for="pres">Course</label>
-      <select id="pres"></select>
-      <span class="muted" id="cutoff"></span>
-    </div>
+    <div class="muted" id="course"></div>
   </header>
 
   <section class="panel controls">
@@ -184,10 +173,6 @@
       <label for="cap">Advisor can call</label>
       <input type="range" id="cap" min="1" max="30" step="1" value="10">
       <span class="val num" id="cap-val"></span>
-    </div>
-    <div class="seg" role="group" aria-label="Who gets a call">
-      <button type="button" id="mode-cap" aria-pressed="true">Top % by risk</button>
-      <button type="button" id="mode-eu" aria-pressed="false">Everyone worth a call</button>
     </div>
     <details class="costs" id="costs">
       <summary>Worth a call if risk ≥ <b class="num" id="th"></b></summary>
@@ -255,9 +240,8 @@
   const hash = new URLSearchParams(location.hash.slice(1));
   const presNames = D.presentations.map((p) => p.module + " " + p.presentation);
   const state = {
-    pres: presNames.includes(hash.get("p")) ? hash.get("p") : D.default,
+    pres: D.default,
     cap: Math.min(30, Math.max(1, +hash.get("cap") || 10)),
-    mode: hash.get("mode") === "eu" ? "eu" : "cap",
     C: D.decision.C, V: D.decision.V, e: D.decision.e,
     reveal: hash.has("reveal"),
     student: hash.has("student") ? +hash.get("student") : null,
@@ -265,11 +249,6 @@
   const P = () => D.presentations[presNames.indexOf(state.pres)];
 
   // ------------------------------------------------------------ controls
-  const sel = $("pres");
-  sel.innerHTML = D.presentations.map((p, i) =>
-    `<option value="${esc(presNames[i])}">${esc(presNames[i])} · ${p.n_students.toLocaleString()} students</option>`).join("");
-  sel.value = state.pres;
-  sel.addEventListener("change", () => { state.pres = sel.value; state.student = null; render(true); renderFooter(); });
 
   const cap = $("cap");
   cap.value = state.cap;
@@ -279,8 +258,6 @@
     el.value = state[k];
     el.addEventListener("input", () => { state[k] = +el.value; render(false); });
   }
-  $("mode-cap").addEventListener("click", () => { state.mode = "cap"; render(false); });
-  $("mode-eu").addEventListener("click", () => { state.mode = "eu"; render(false); });
   const rev = $("reveal");
   rev.checked = state.reveal;
   rev.addEventListener("change", () => { state.reveal = rev.checked; render(false); });
@@ -290,8 +267,7 @@
   // ------------------------------------------------------------ selection
   function contacted(p) {
     const th = state.C / (state.e * state.V);
-    const n = state.mode === "eu" ? p.students.filter((s) => s.r >= th).length
-                                  : Math.ceil(state.cap / 100 * p.n_students - 1e-9);
+    const n = Math.ceil(state.cap / 100 * p.n_students - 1e-9);
     // students are stored in the demo's order (stable sort on risk), so the list is a prefix
     return {list: p.students.slice(0, n), th};
   }
@@ -304,14 +280,9 @@
     const caught = list.reduce((a, s) => a + s.y, 0);
     const eu = list.reduce((a, s) => a + (s.r * state.e * state.V - state.C), 0);
     const nAbove = p.students.filter((s) => s.r >= th).length;
-    const eu_mode = state.mode === "eu";
-
-    $("cutoff").innerHTML = `cutoff <b style="color:var(--ink)">day ${p.cutoff_day}</b>`;
-    $("cap-val").textContent = eu_mode ? `${list.length} students` : `${state.cap}% · ${list.length} students`;
-    $("cap-box").classList.toggle("is-off", eu_mode);
-    cap.disabled = eu_mode;
-    $("mode-cap").setAttribute("aria-pressed", !eu_mode);
-    $("mode-eu").setAttribute("aria-pressed", eu_mode);
+    $("course").innerHTML = `Course <b style="color:var(--ink)">${esc(p.module + " " + p.presentation)}</b> · ` +
+      `${p.n_students.toLocaleString()} students · cutoff <b style="color:var(--ink)">day ${p.cutoff_day}</b>`;
+    $("cap-val").textContent = `${state.cap}% · ${list.length} students`;
     $("C-val").textContent = state.C.toFixed(1);
     $("V-val").textContent = state.V.toFixed(0);
     $("e-val").textContent = state.e.toFixed(2);

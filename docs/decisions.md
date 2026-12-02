@@ -170,8 +170,9 @@ numbers) are logged at the end and feed the report's Discussion section.
   cards, the main-experiment metrics and the EU defaults.
 - The archetype cards show the full-population clustering (k = 5, from `src/clusters.py`). The "type" in the
   call list comes from the call-list model's own k-means (fitted on the other offerings), as in the demo.
-- **Kept deliberately sparse for the video.** The main view is one control bar, one KPI strip, the call list
-  and the student panel. The C / V / e sliders sit in a pop-over behind the threshold ("Worth a call if
+- **Kept deliberately sparse for the video.** It shows AAA 2014J only (no course picker) and the advisor's
+  capacity slider is the only way to choose who is called (the "call everyone above the EU threshold" mode
+  was removed). The main view is one control bar, one KPI strip, the call list and the student panel. The C / V / e sliders sit in a pop-over behind the threshold ("Worth a call if
   risk ≥ 0.33"). The six-model metrics table is behind an "All models" toggle in the footer. Each table row
   shows only the first clause of the top reason plus "+2"; all three reasons, in full, are in the student
   panel and the row tooltip. This departs from instructions.md, which asked for three reasons per row and

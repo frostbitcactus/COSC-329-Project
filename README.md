@@ -174,17 +174,17 @@ COSC-329-Project/
 **How to open:** double-click [`dashboard/index.html`](dashboard/index.html). It opens in any browser and works
 offline, with no server and no install.
 
-It shows the advisor's call list for one course offering at the midterm cutoff (AAA 2014J by default; also
-BBB, DDD, FFF and GGG 2014J). You can do the following:
-- set how many students the advisor can call, or switch to "everyone worth a call" (the expected-utility
-  threshold; click "Worth a call if risk ≥ 0.33" to change C, V and e);
+It shows the advisor's call list for AAA 2014J at the midterm cutoff (add offerings under
+`dashboard.call_lists` in `configs/main.yaml`). You can do the following:
+- set how many students the advisor can call with the slider (click "Worth a call if risk ≥ 0.33" to change
+  the expected-utility costs C, V and e behind the net-benefit tile);
 - watch the precision, recall, missed and net-utility tiles update;
 - click a student to see all three reasons and their weekly clicks against the class average;
 - turn on **Reveal outcomes** to see who actually failed or withdrew (misses are highlighted in amber,
   see [`docs/img/dashboard_revealed.png`](docs/img/dashboard_revealed.png)).
 
 The ranks, student numbers, risks and reasons are the same as `python -m src.predict`. Rebuild with
-`make dashboard`. URL hash options for screenshots: `#p=BBB%202014J`, `#cap=20`, `#mode=eu`, `#reveal`,
+`make dashboard`. URL hash options for screenshots: `#cap=20`, `#reveal`,
 `#student=190`, `#costs`.
 
 ---
