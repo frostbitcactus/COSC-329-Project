@@ -89,7 +89,7 @@ def _text(key: str, i: int, X: pd.DataFrame, med: pd.Series, missed: dict, arche
     if key == "late":
         return f"{int(x['n_late'])} late submission(s)" if x["n_late"] >= 1 else None
     if key == "pattern":
-        return f"pattern: {arche}" if arche != "steady" else None
+        return None                      # already shown in the archetype column
     if key == "precourse":
         return "no pre-course activity" if x["clicks_precourse"] == 0 and med["clicks_precourse"] > 0 else None
     if key == "clicks":
@@ -105,7 +105,9 @@ def _text(key: str, i: int, X: pd.DataFrame, med: pd.Series, missed: dict, arche
     if key == "credits":
         return f"heavy load ({x['studied_credits']:.0f} credits)" if x["studied_credits"] > med["studied_credits"] else None
     if key == "late_registration":
-        return f"registered late (day {x['date_registration']:.0f})" if x["date_registration"] > med["date_registration"] else None
+        if x["date_registration"] <= med["date_registration"] + 7:
+            return None
+        return f"registered later than most (day {x['date_registration']:.0f} vs. {med['date_registration']:.0f})"
     return None
 
 

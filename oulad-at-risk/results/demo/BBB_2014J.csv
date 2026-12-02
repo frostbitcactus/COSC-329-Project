@@ -1,0 +1,86 @@
+rank,student,risk,archetype,reason_1,reason_2,reason_3,outcome,at_risk
+1,888,0.9976054430007935,faders,"avg score 15 vs. cohort 63, missed TMA 3",no clicks in 83 days,clicks down 57% vs. cohort,Withdrawn,1
+2,285,0.9976054430007935,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 87 days,clicks down 100% vs. cohort,Fail,1
+3,1500,0.9976054430007935,steady,"avg score 13 vs. cohort 63, missed TMA 1 +1",no clicks in 71 days,clicks down 98% vs. cohort,Fail,1
+4,955,0.9976054430007935,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 77 days,clicks down 99% vs. cohort,Fail,1
+5,277,0.9976054430007935,faders,nothing submitted (3 due),no clicks in 99 days,clicks down 89% vs. cohort,Fail,1
+6,1470,0.9976054430007935,early quitters,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 85 days,clicks down 79% vs. cohort,Fail,1
+7,1513,0.9976054430007935,faders,nothing submitted (3 due),no clicks in 87 days,activity down 96% in last 2 weeks,Fail,1
+8,933,0.9976054430007935,faders,nothing submitted (3 due),no clicks in 95 days,activity down 91% in last 2 weeks,Fail,1
+9,311,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+10,648,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+11,1680,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+12,226,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+13,701,0.9976054430007935,faders,nothing submitted (3 due),no clicks in 55 days,activity down 87% in last 2 weeks,Fail,1
+14,723,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+15,1147,0.9976054430007935,early quitters,nothing submitted (3 due),no clicks in 105 days,clicks down 95% vs. cohort,Fail,1
+16,684,0.9976054430007935,pre-course only,nothing submitted (3 due),no clicks in 115 days,clicks down 90% vs. cohort,Withdrawn,1
+17,751,0.9976054430007935,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 94 days,activity down 88% in last 2 weeks,Fail,1
+18,1456,0.9976054430007935,faders,nothing submitted (3 due),no clicks in 101 days,clicks down 93% vs. cohort,Fail,1
+19,293,0.9976054430007935,pre-course only,nothing submitted (3 due),no clicks in 117 days,clicks down 98% vs. cohort,Withdrawn,1
+20,1676,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+21,1244,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+22,1487,0.9976054430007935,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+23,378,0.9976054430007935,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 81 days,activity down 97% in last 2 weeks,Fail,1
+24,385,0.9976053833961487,early quitters,nothing submitted (3 due),clicks down 99% vs. cohort,no clicks in 105 days,Fail,1
+25,886,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+26,1426,0.9976053833961487,pre-course only,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 88 days,clicks down 97% vs. cohort,Fail,1
+27,642,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 75 days,activity down 95% in last 2 weeks,Withdrawn,1
+28,741,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 99 days,clicks down 81% vs. cohort,Fail,1
+29,748,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+30,1590,0.9976053833961487,pre-course only,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 102 days,activity down 84% in last 2 weeks,Fail,1
+31,1603,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 86 days,activity down 85% in last 2 weeks,Fail,1
+32,1322,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+33,510,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 91 days,clicks down 92% vs. cohort,Fail,1
+34,555,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 94 days,activity down 91% in last 2 weeks,Withdrawn,1
+35,458,0.9976053833961487,early quitters,nothing submitted (3 due),no clicks in 107 days,clicks down 100% vs. cohort,Fail,1
+36,585,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 92 days,clicks down 98% vs. cohort,Fail,1
+37,540,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+38,1630,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 74 days,pattern: faders,Fail,1
+39,1264,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 91 days,clicks down 98% vs. cohort,Fail,1
+40,713,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+41,1048,0.9976053833961487,pre-course only,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 75 days,activity down 88% in last 2 weeks,Fail,1
+42,295,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 78 days,activity down 92% in last 2 weeks,Fail,1
+43,1294,0.9976053833961487,pre-course only,nothing submitted (3 due),no clicks in 107 days,clicks down 85% vs. cohort,Fail,1
+44,1594,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+45,803,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+46,1361,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 51 days,activity down 92% in last 2 weeks,Fail,1
+47,649,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+48,1174,0.9976053833961487,pre-course only,nothing submitted (3 due),no clicks in 114 days,clicks down 97% vs. cohort,Fail,1
+49,228,0.9976053833961487,pre-course only,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 87 days,activity down 93% in last 2 weeks,Fail,1
+50,1060,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 69 days,activity down 96% in last 2 weeks,Fail,1
+51,951,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 94 days,clicks down 93% vs. cohort,Fail,1
+52,1664,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 71 days,clicks down 87% vs. cohort,Fail,1
+53,1428,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 58 days,pattern: faders,Fail,1
+54,1014,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 70 days,activity down 93% in last 2 weeks,Fail,1
+55,712,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+56,1644,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 82 days,clicks down 76% vs. cohort,Fail,1
+57,1335,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+58,1018,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+59,948,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 59 days,activity down 91% in last 2 weeks,Fail,1
+60,1286,0.9976053833961487,early quitters,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 92 days,clicks down 78% vs. cohort,Fail,1
+61,807,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 102 days,clicks down 99% vs. cohort,Fail,1
+62,1137,0.9976053833961487,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 91 days,activity down 85% in last 2 weeks,Fail,1
+63,547,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 94 days,activity down 87% in last 2 weeks,Fail,1
+64,1217,0.9976053833961487,early quitters,nothing submitted (3 due),no clicks in 106 days,clicks down 96% vs. cohort,Fail,1
+65,1002,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+66,1571,0.9976053833961487,faders,nothing submitted (3 due),no clicks in 95 days,clicks down 99% vs. cohort,Withdrawn,1
+67,1074,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+68,264,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+69,157,0.9976053833961487,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+70,387,0.9976053237915039,faders,nothing submitted (3 due),no clicks in 87 days,pattern: faders,Withdrawn,1
+71,357,0.9976053237915039,pre-course only,nothing submitted (3 due),no clicks in 89 days,activity down 92% in last 2 weeks,Fail,1
+72,1466,0.9976053237915039,faders,nothing submitted (3 due),no clicks in 91 days,activity down 91% in last 2 weeks,Fail,1
+73,395,0.9976053237915039,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 74 days,activity down 88% in last 2 weeks,Fail,1
+74,86,0.9976053237915039,early quitters,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 106 days,clicks down 80% vs. cohort,Fail,1
+75,1469,0.9976053237915039,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 90 days,clicks down 98% vs. cohort,Fail,1
+76,1420,0.9976053237915039,early quitters,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 92 days,clicks down 93% vs. cohort,Withdrawn,1
+77,1006,0.9976053237915039,never started,nothing submitted (3 due),never logged in,pattern: never started,Withdrawn,1
+78,608,0.9976053237915039,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+79,336,0.9976053237915039,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+80,851,0.9976053237915039,early quitters,nothing submitted (3 due),no clicks in 96 days,clicks down 86% vs. cohort,Fail,1
+81,941,0.9976053237915039,faders,"avg score 0 vs. cohort 63, missed TMA 2 +1",no clicks in 58 days,pattern: faders,Fail,1
+82,1363,0.9976053237915039,faders,nothing submitted (3 due),no clicks in 81 days,clicks down 95% vs. cohort,Fail,1
+83,616,0.9976053237915039,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+84,519,0.9976053237915039,never started,nothing submitted (3 due),never logged in,pattern: never started,Fail,1
+85,320,0.9976053237915039,pre-course only,nothing submitted (3 due),no clicks in 109 days,pattern: pre-course only,Fail,1

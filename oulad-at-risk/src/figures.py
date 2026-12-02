@@ -16,6 +16,7 @@ from sklearn.metrics import roc_curve  # noqa: E402
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 MODEL_ORDER = ["logreg", "nb", "rf", "xgb", "svm"]
 MODEL_COLOR = dict(zip(MODEL_ORDER, SERIES))
+MODEL_SHORT = {"logreg": "LR", "nb": "NB", "rf": "RF", "xgb": "XGB", "svm": "SVM"}
 MODEL_LABEL = {"logreg": "Logistic reg.", "nb": "Naive Bayes", "rf": "Random forest", "xgb": "XGBoost",
                "svm": "SVM (Nyström)"}
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -82,14 +83,13 @@ def fig_weekly_by_result(t: Path, out: Path):
     for i, r in enumerate(order):
         g = w[w["final_result"] == r]
         ax.plot(g["week"], g["mean"], color=SERIES[i], label=r)
-        ax.text(g["week"].iloc[-1] + 0.4, g["mean"].iloc[-1], r, color=INK, fontsize=8, va="center")
     ax.axvline(0, color=AXIS, lw=1, ls="--")
     ax.text(0.2, ax.get_ylim()[1] * 0.95, "course start", color=INK2, fontsize=8)
     ax.set_xlabel("Week of presentation (week 0 = start)")
     ax.set_ylabel("Mean clicks per student")
     ax.set_title("Weekly VLE clicks by final result (full course, all presentations)")
     ax.legend(loc="upper right", ncol=4)
-    ax.set_xlim(-2, 41)
+    ax.set_xlim(-2, 39)
     _save(fig, out, "02_weekly_clicks_by_result.png")
 
 
@@ -110,6 +110,9 @@ def fig_archetypes(t: Path, out: Path):
         ax.set_xticks([0, len(cc) - 1], ["day −14", "midterm"])
         if i == 0:
             ax.set_ylabel("Mean clicks per time bin")
+    ymax = float(a[cc].to_numpy(float).max())
+    for ax in np.atleast_1d(axes):
+        ax.set_ylim(-5, ymax * 1.35)
     fig.suptitle("Engagement archetypes (k-means on curve shape, k chosen by silhouette; "
                  "never-started kept separate)", fontsize=11, fontweight="bold", y=1.03)
     _save(fig, out, "03_archetypes.png")
@@ -187,7 +190,7 @@ def fig_waiting(t: Path, out: Path):
     ax.set_xlabel("Cutoff (mean day across presentations)")
     ax.set_ylabel("ROC-AUC")
     ax.set_title("Cost of waiting: earlier warning vs. accuracy (5 trials × 10-fold)")
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper left")
     _save(fig, out, "06_cost_of_waiting.png")
 
 
@@ -213,7 +216,7 @@ def fig_smote(t: Path, out: Path):
             err = [g.loc[m, f"{met}_sd_folds"] if m in g.index else np.nan for m in models]
             ax.bar(x + (i - 1) * w, vals, width=w - 0.03, color=SERIES[i], label=slab[st], edgecolor="white")
             ax.errorbar(x + (i - 1) * w, vals, yerr=err, fmt="none", ecolor=INK, elinewidth=0.8, capsize=1.5)
-        ax.set_xticks(x, [MODEL_LABEL[m].split(" ")[0] for m in models], rotation=0)
+        ax.set_xticks(x, [MODEL_SHORT[m] for m in models])
         ax.set_title(METRIC_LABEL[met])
         lo = np.nanmin(s[f"{met}_mean"])
         ax.set_ylim(max(0, lo - 0.15), 1.0)
@@ -354,12 +357,13 @@ def fig_leakage(t: Path, out: Path):
         for xi, v in zip(x + (i - 0.5) * w, g["roc_auc_mean"]):
             ax.text(xi, v + 0.005, f"{v:.3f}", ha="center", fontsize=8)
     ax.set_xticks(x, [MODEL_LABEL[m] for m in models])
-    ax.set_ylim(0.5, 1.04)
+    ax.set_ylim(0.5, 1.03)
     ax.set_ylabel("ROC-AUC")
     ax.set_title("The leakage trap: same students, features that peek past the cutoff")
-    ax.legend(loc="upper left", fontsize=8)
-    ax.text(0.5, 0.5, "DEMONSTRATION — NOT A RESULT", transform=ax.transAxes, ha="center", va="center",
-            fontsize=18, color=SERIES[7], alpha=0.18, rotation=18, fontweight="bold")
+    ax.legend(loc="upper center", ncol=2, fontsize=8, bbox_to_anchor=(0.5, -0.08))
+    ax.text(0.5, 0.42, "DEMONSTRATION — NOT A RESULT", transform=ax.transAxes, ha="center", va="center",
+            fontsize=17, color=INK, alpha=0.55, rotation=12, fontweight="bold", zorder=10,
+            bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=SERIES[7], lw=1.5, alpha=0.85))
     ax.grid(axis="x", visible=False)
     _save(fig, out, "12_leakage_trap_DEMO.png")
 
