@@ -90,6 +90,74 @@ numbers) are logged at the end and feed the report's Discussion section.
   fold-level SD measures variability between test sets of ~2,450 rows.
 - A stratified `DummyClassifier` is evaluated on the same splits as the acceptance baseline.
 
+## Trajectory clusters (`src/clusters.py`)
+- Shape vector = log1p(clicks per bin) / Σ log1p(clicks) as specified. Students with **no clicks in the window
+  have no shape** (all-zero vector). Left to k-means they landed in the big "steady" cluster, which is wrong, so
+  they form an explicit **"never started"** archetype (and an extra one-hot column inside the pipeline);
+  k-means runs on active students only.
+- k is chosen by silhouette on a 10,000-student sample (inertia/elbow also saved in `cluster_selection.csv`).
+- Names are assigned by rules on each cluster's mean shape (not by hand), so they are reproducible:
+  `b80` = the bin by which 80% of the cluster's clicks happened; late surgers = last-third mass exceeds
+  first-third mass by > 0.10; steady = b80 in the last quarter; pre-course only = > 50% of mass in bin 0;
+  early quitters = b80 in the first quarter; faders = the rest.
+- The descriptive analysis (all students) and the in-pipeline clusterer (training fold only) are separate fits;
+  only the in-pipeline one feeds the models.
+
+## Splits (`src/splits.py`)
+- Hold-out uses `GroupShuffleSplit` by student with `random_state = repeat` (0–24) for each test size.
+- Temporal: train 2013B + 2013J, test 2014B + 2014J. Module CCC only exists in 2014, so it is **unseen at
+  training time** — a harder but realistic test. A student who appears in both years (re-registration) can be
+  in train and test; that mirrors deployment (last year's data includes them). The split is fixed, so the SD
+  comes from 5 model seeds only (SMOTE, k-means, rf/xgb randomness).
+
+## Ablations (`src/ablations.py`)
+- All ablations use 5 trials × 10 folds = the **same splits and seeds as trials 0–4 of the main run**, so
+  differences are paired.
+- Class weights: `class_weight="balanced"` for logreg/rf/LinearSVC; XGBoost uses
+  `scale_pos_weight = n_neg/n_pos` computed on the training fold. GaussianNB has no weight option and is omitted.
+- Feature-group ablation: "B", "B+C", "B+C+D" use no trajectory cluster; "all" = A+B+C+D+E (the main pipeline).
+- Cost of waiting: best two models by main-run AUC + logreg, each cutoff with its own population (later
+  cutoffs drop already-withdrawn students, so the task gets easier *and* the population changes; both are
+  reported).
+- Tuning: `RandomizedSearchCV` (20 draws, inner `StratifiedGroupKFold(3)` so the inner CV is also grouped,
+  AUC scoring) inside each of the 10 outer folds of trial 0. The comparison is default vs. tuned on the same
+  outer folds.
+- Exact SVM check: stratified 5,000-row subsample; `SVC(rbf, C=1, gamma="scale")` vs the Nystroem SVM, same
+  pipeline (SMOTE etc.), 3 trials × 10-fold grouped CV.
+- Leakage trap: identical midterm population, but features computed with the cutoff set to the full module
+  length (all clicks and all non-Exam assessments). Labelled "DEMONSTRATION — NOT A RESULT" everywhere.
+
+## Interpretation and decisions (`src/interpret.py`, `src/decision.py`)
+- **Calibration** uses `CalibratedClassifierCV(method="isotonic", ensemble=False)` with an explicit grouped
+  inner 3-fold split (passed as a list of index pairs, because the default inner CV is not grouped). It runs
+  inside each outer fold of trial 0, so calibrated probabilities are still out-of-fold. This is applied to all 5
+  models (needed for SVM, which has no probabilities).
+- **Expected utility** is computed per student with the true labels: each contacted at-risk student yields
+  e·V, every contact costs C. Thresholds are scanned 0.01–0.99 on calibrated probabilities. Reported rules:
+  EU-optimal, theoretical C/(eV), 0.5, F1-optimal.
+- **Capacity** (precision@k / recall@k) uses the raw out-of-fold scores (ranking only). Reported both pooled
+  (rank all 24.5k students) and per presentation (rank within each course offering, then average) — the
+  per-presentation number is what one advisor would experience.
+- **Fairness** uses the best model's trial-0 out-of-fold predictions at threshold 0.5 and at the EU threshold.
+  Demographic features stay in the model; the "without demographics" ablation shows what removing them costs.
+- **Permutation importance** permutes column *blocks* on held-out folds (5 folds of trial 0 × 5 repeats):
+  the 13 region dummies are permuted together, and so are the 12 trajectory bins (= the cluster feature).
+  Permuting one dummy of a one-hot set alone is not meaningful.
+- **Logreg coefficients** come from one fit on all rows. Inputs are standardized except 0/1 flags and the
+  cluster one-hot (marked in the table's `input_scale` column).
+- **Dashboard export**: BBB 2014J + FFF 2014J (two large presentations, ~3.5k students), risk = best model's
+  calibrated out-of-fold probability, archetype from the descriptive (all-student) clustering, row ids are a
+  random permutation (no `id_student`).
+
+## Demo (`src/predict.py`)
+- Trains on the other 21 presentations (all modules), so the demo presentation is never seen in training.
+- Reasons: for XGBoost, per-student TreeSHAP contributions (`pred_contribs=True`) on the transformed features;
+  for logreg, coefficient × standardized value; for other models a cohort-deviation fallback. Contributions are
+  summed per reason family (e.g. all click features → "clicks down X% vs. cohort"), and the top 3 positive
+  families with a meaningful text are shown. Cohort comparisons use the medians of the scored presentation
+  (label-free).
+- Anonymous student numbers are a seeded permutation; labels are only used in the "how did we do" block.
+
 ## Observations
 - (quick mode, 4k rows) Naive Bayes has the highest precision (0.91) but the lowest recall (0.48): its
   independence assumption over many correlated click counts makes its probabilities extreme, so at 0.5 it
