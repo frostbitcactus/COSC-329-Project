@@ -1,6 +1,6 @@
 # Design decisions and tradeoffs
 
-Every choice not fixed by `CLAUDE.md`, with the reason and the tradeoff. Observations (surprises in the
+Every design choice, with the reason and the tradeoff. Observations (surprises in the
 numbers) are logged at the end and feed the report's Discussion section.
 
 ## Data loading
@@ -41,7 +41,7 @@ numbers) are logged at the end and feed the report's Discussion section.
   +1 smoothing keeps the ratio finite for inactive students.
 - `clicks_total_z`, `active_days_z`: z-scored within presentation over the population at the cutoff. This uses
   cohort statistics (including test-fold students) but is label-free and mirrors what an institution can
-  actually see at the cutoff (§5 rule 5).
+  actually see at the cutoff.
 - **Count transform in the pipeline:** click/day counts are heavy-tailed (clicks_total max 14,612 vs mean 944), so
   count columns are `log1p`-transformed before `StandardScaler` inside the pipeline. Tree models are unaffected;
   logreg, NB and the RBF-SVM benefit. The raw values stay in the feature matrix for readable demo reasons.
@@ -72,7 +72,7 @@ numbers) are logged at the end and feed the report's Discussion section.
 - `prep` = ColumnTransformer: log1p → StandardScaler on count columns; StandardScaler on other numeric columns
   (ordinals, scores, ratios, z-scores, slope); passthrough on 0/1 flags and one-hots; the 12 trajectory bins are
   passed through **last** so `TrajectoryCluster` can slice them off, cluster them and emit a one-hot id.
-- Order is prep → cluster → SMOTE → clf, exactly as §7; SMOTE therefore also oversamples the cluster one-hot
+- Order is prep → cluster → SMOTE → clf; SMOTE therefore also oversamples the cluster one-hot
   (fractional values for synthetic points — accepted; trees and linear models handle it).
 - SMOTE `k_neighbors` = min(5, minority count − 1) so tiny fixture folds still run; it is 5 on OULAD.
 - In-pipeline k-means uses `n_init=4` (speed: 1,250 fits); the descriptive archetype analysis uses `n_init=10`.

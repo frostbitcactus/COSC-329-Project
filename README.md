@@ -15,8 +15,7 @@ withdraw**? And if an advisor can only call a few students on Monday morning, wh
    **expected-utility contact threshold**, precision@k for limited advisor capacity, a dashboard data export,
    and a one-command demo that prints the advisor's call list.
 
-The full build specification is [CLAUDE.md](CLAUDE.md). Every design choice and tradeoff, plus the surprising
-results, are in [docs/decisions.md](docs/decisions.md).
+Every design choice and tradeoff, plus the surprising results, are in [docs/decisions.md](docs/decisions.md).
 
 ---
 
@@ -70,20 +69,20 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 
 ## Project and bug status
 
-**Done.** Every feature in CLAUDE.md §6–§12b is implemented and has produced output from the full run.
+**Done.** Every feature below is implemented and has produced output from the full run.
 
 | Feature | Status |
 |---|---|
-| §4 Cutoffs (midterm / early / day0 / frac) + population | ✅ |
-| §6 Features A–E (demographics, engagement, forum, assessment, trajectory cluster) | ✅ |
-| §7 Five models + exact-SVM check | ✅ |
-| §8 Main experiment, 25 × 10 grouped CV | ✅ all 250 folds × 5 models |
-| §9 Hold-out (30/20/10%, 25 repeats) + temporal split | ✅ |
-| §10 Ablations 1–6 (+ exact SVM, leakage trap) | ✅ 5 trials × 10 folds each |
-| §11 Importance, fairness, calibration, EU, capacity, dashboard export | ✅ |
-| §12 Figures 1–12 | ✅ |
-| §12b Demo command | ✅ (~30 s) |
-| §13 Tests | ✅ 36 passing |
+| Cutoffs (midterm / early / day0 / frac) + population | ✅ |
+| Features A–E (demographics, engagement, forum, assessment, trajectory cluster) | ✅ |
+| Five models + exact-SVM check | ✅ |
+| Main experiment, 25 × 10 grouped CV | ✅ all 250 folds × 5 models |
+| Hold-out (30/20/10%, 25 repeats) + temporal split | ✅ |
+| Ablations 1–6 (+ exact SVM, leakage trap) | ✅ 5 trials × 10 folds each |
+| Importance, fairness, calibration, EU, capacity, dashboard export | ✅ |
+| Figures 1–12 | ✅ |
+| Demo command | ✅ (~30 s) |
+| Tests | ✅ 36 passing |
 
 **Known issues and limitations**
 - **No open bugs.** pytest prints a harmless `Nystroem n_components > n_samples` warning on the tiny fixtures.
@@ -105,7 +104,6 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 
 ```
 COSC-329-Project/
-├── CLAUDE.md                  build specification
 ├── README.md                  this file
 ├── Makefile                   setup / test / eda / features / main / clusters / splits / ablations / interpret / figures / demo / dashboard / all / quick
 ├── requirements.txt           pinned versions
@@ -115,23 +113,23 @@ COSC-329-Project/
 │   ├── make_eda.py            generates the notebook
 │   └── 01_eda.ipynb           EDA: courses, students, clicks, forum, assessments
 ├── src/
-│   ├── load.py                CSV → typed DataFrames, parquet cache, click aggregation (§2)
-│   ├── cutoffs.py             cutoffs, population filter, label, population.csv (§3, §4)
-│   ├── features.py            feature groups A–D, trajectory bins (E), FeatureSet (§5, §6)
-│   ├── clusters.py            TrajectoryCluster transformer + archetype analysis (§6E)
-│   ├── models.py              5 classifiers + leakage-safe imblearn pipeline (§7)
-│   ├── experiment.py          metrics, grouped CV engine, main experiment, summaries (§8)
-│   ├── splits.py              hold-out + temporal splits (§9)
-│   ├── ablations.py           ablations 1–6, exact-SVM check, leakage trap (§10)
-│   ├── decision.py            EU threshold, net utility, precision@k / recall@k (§11)
-│   ├── interpret.py           calibration, EU, capacity, fairness, importance, dashboard (§11)
-│   ├── figures.py             figures 1–12 (§12)
-│   ├── predict.py             the advisor's call list demo (§12b)
+│   ├── load.py                CSV → typed DataFrames, parquet cache, click aggregation
+│   ├── cutoffs.py             cutoffs, population filter, label, population.csv
+│   ├── features.py            feature groups A–D, trajectory bins (E), FeatureSet
+│   ├── clusters.py            TrajectoryCluster transformer + archetype analysis
+│   ├── models.py              5 classifiers + leakage-safe imblearn pipeline
+│   ├── experiment.py          metrics, grouped CV engine, main experiment, summaries
+│   ├── splits.py              hold-out + temporal splits
+│   ├── ablations.py           ablations 1–6, exact-SVM check, leakage trap
+│   ├── decision.py            EU threshold, net utility, precision@k / recall@k
+│   ├── interpret.py           calibration, EU, capacity, fairness, importance, dashboard
+│   ├── figures.py             figures 1–12
+│   ├── predict.py             the advisor's call list demo
 │   ├── build_dashboard.py     scores the dashboard offerings and writes dashboard/index.html
 │   ├── dashboard_template.html  HTML/CSS/JS of the dashboard (data is injected by build_dashboard.py)
 │   └── run.py                 orchestrator: python -m src.run --stage … [--quick]
 ├── dashboard/index.html       interactive dashboard (open by double-clicking)
-├── tests/                     pytest suite on synthetic fixtures (§13)
+├── tests/                     pytest suite on synthetic fixtures
 │   ├── fixtures/              7 tiny OULAD-shaped CSVs (+ make_fixtures.py generator)
 │   └── test_*.py
 ├── results/
