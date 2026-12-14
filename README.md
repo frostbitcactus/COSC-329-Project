@@ -59,7 +59,6 @@ Highlights (full list in [docs/decisions.md → Observations](docs/decisions.md#
 | Results | [`results/tables/`](results/tables/) (CSV), [`results/figures/`](results/figures/) (12 PNGs), [`results/raw/`](results/raw/) (per-fold CSVs), [`results/dashboard/data.json`](results/dashboard/data.json), [`results/demo/`](results/demo/) |
 | EDA | [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb) (outputs saved) |
 | Design decisions + observations | [`docs/decisions.md`](docs/decisions.md) |
-| Handoff summary (for report/slides/video) | [`docs/HANDOFF.md`](docs/HANDOFF.md) |
 | Report | written separately (not in this repo) |
 | Interactive dashboard | [`dashboard/index.html`](dashboard/index.html), one self-contained file (see [Dashboard](#dashboard)) |
 | Demo video materials | [`docs/DEMO.md`](docs/DEMO.md) (run sheet + script) and [`docs/demo_slides.html`](docs/demo_slides.html) (3 slides) |
@@ -140,7 +139,6 @@ COSC-329-Project/
 │   └── demo/                  call-list CSVs + console output of the chosen demo
 └── docs/
     ├── decisions.md           every choice + tradeoff, and Observations
-    ├── HANDOFF.md             one-file summary for the report / slides / video session
     ├── DEMO.md                demo-video run sheet and word-for-word script
     ├── demo_slides.html       3-slide deck for the video (arrow keys)
     └── img/                   dashboard screenshots

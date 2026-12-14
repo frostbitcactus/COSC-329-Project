@@ -57,8 +57,7 @@ def refresh(cfg: dict, res: Path, raw_dir: str | None = None, n_jobs: int = -1) 
         weeks = [int(c) for c in piv.columns]
         y, r = df["at_risk"].to_numpy(), df["risk"].to_numpy()
         info.update({"weeks": weeks, "cohort_mean": [round(float(v), 1) for v in piv.mean().to_numpy()],
-                     "precision_at_10": precision_at_k(y, r, 0.10), "recall_at_10": recall_at_k(y, r, 0.10),
-                     "seconds": round(time.time() - t0, 1)})
+                     "precision_at_10": precision_at_k(y, r, 0.10), "recall_at_10": recall_at_k(y, r, 0.10)})
         info["students"] = [
             {"s": int(row.student), "r": round(float(row.risk), 4), "a": row.archetype,
              "why": [x for x in (row.reason_1, row.reason_2, row.reason_3) if x],
@@ -67,7 +66,7 @@ def refresh(cfg: dict, res: Path, raw_dir: str | None = None, n_jobs: int = -1) 
         out.append(info)
         print(f"[dashboard] {mod} {pres}: n={info['n_students']}, cutoff day {info['cutoff_day']}, "
               f"at-risk {info['at_risk_rate']:.1%}, precision@10% {info['precision_at_10']:.1%}, "
-              f"recall@10% {info['recall_at_10']:.1%} ({info['seconds']:.0f} s)", flush=True)
+              f"recall@10% {info['recall_at_10']:.1%} ({time.time() - t0:.0f} s)", flush=True)
     payload = {"model": model, "cutoff": cutoff, "presentations": out}
     p = res / "dashboard" / "call_lists.json"
     p.parent.mkdir(parents=True, exist_ok=True)
