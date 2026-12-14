@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.metrics import roc_curve  # noqa: E402
@@ -60,7 +61,7 @@ def fig_class_balance(t: Path, out: Path):
     fig, ax = plt.subplots(figsize=(8, 4))
     x = np.arange(len(p))
     ax.bar(x, p["at_risk_rate"], width=0.6, color=SERIES[0], edgecolor="white", linewidth=2)
-    for i, r in p.iterrows():
+    for i, (_, r) in enumerate(p.iterrows()):
         ax.text(i, r["at_risk_rate"] + 0.01, f"{r['at_risk_rate']:.1%}\nn={r['n']:,}", ha="center", va="bottom",
                 fontsize=8, color=INK)
     ax.set_xticks(x, [lab.get(c, c) for c in p["cutoff"]])
